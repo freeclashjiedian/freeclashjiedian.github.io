@@ -55,7 +55,7 @@
         }, 1600);
       };
       copyText(text).then(function () {
-        flash("已复制占位地址");
+        flash("已复制示例地址");
       }).catch(function () {
         flash("请手动复制");
       });
