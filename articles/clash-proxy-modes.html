@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🧭 Clash 规则模式、全局模式和直连模式有什么区别？怎么选 — 免费Clash节点</title>
+  <meta name="description" content="三种模式决定流量走不走代理：规则按配置分流，全局全部走节点，直连全部不走。日常用规则，排查时临时切全局。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-proxy-modes.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="🧭 Clash 规则模式、全局模式和直连模式有什么区别？怎么选 — 免费Clash节点">
+  <meta property="og:description" content="三种模式决定流量走不走代理：规则按配置分流，全局全部走节点，直连全部不走。日常用规则，排查时临时切全局。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-proxy-modes.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🧭 Clash 规则模式、全局模式和直连模式有什么区别？怎么选 — 免费Clash节点">
+  <meta name="twitter:description" content="三种模式决定流量走不走代理：规则按配置分流，全局全部走节点，直连全部不走。日常用规则，排查时临时切全局。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html" aria-current="page">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../clients/index.html">客户端教程</a> /
+        <span>正文</span>
+      </nav>
+      <h1>🧭 Clash 规则模式、全局模式和直连模式有什么区别？怎么选</h1>
+      <p class="subtle">更新于 2026-12-10 · 客户端教程</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>Clash 系客户端（Clash Verge、Mihomo Party、ClashX、OpenClash 等）通常会在显眼位置提供「规则 / 全局 / 直连」三种模式。名字略有差异，但作用一致：决定流量走不走代理、按不按规则走。</p>
+      <div class="callout mb"><strong>提示：</strong>本站订阅入口与节点表均为示例数据，不提供真实可连配置。请遵守当地法律法规。</div>
+      <h2>三种模式分别做什么</h2>
+      <h3>规则模式（Rule）</h3>
+      <p>客户端读取配置里的规则，逐条匹配域名、IP 或进程。命中的走对应策略组，未命中的按最后的 MATCH 兜底。日常使用选这个，国内网站一般直连，境外站点才走代理，速度和流量都更省。</p>
+      <h3>全局模式（Global）</h3>
+      <p>所有流量都交给当前选中的节点，不再看规则。它的用途主要是排查：怀疑规则没命中、想确认节点本身是否可用时，临时切到全局测一下最直接。</p>
+      <h3>直连模式（Direct）</h3>
+      <p>所有流量都不经过代理，相当于把客户端暂时关掉但保留进程。适合访问只允许本地网络的银行、政务站点，或者做对比测试。</p>
+      <h2>日常应该怎么选</h2>
+      <ul>
+        <li>平时用规则模式，配置一次就不用反复改。</li>
+        <li>怀疑节点故障时切全局，能连通说明节点没问题，问题在规则。</li>
+        <li>需要访问本地服务或内网站点时切直连，用完切回规则。</li>
+      </ul>
+      <h2>三个容易踩的坑</h2>
+      <ul>
+        <li><strong>全局下国内 App 变慢：</strong>这是正常现象，所有流量都绕了一圈。看完排查结果记得切回规则。</li>
+        <li><strong>规则下某个站没走代理：</strong>先看客户端日志里的规则命中记录。域名不在规则里、或命中了 GEOIP 直连，都会导致直连。</li>
+        <li><strong>切换后没生效：</strong>部分客户端要再点一次「应用」或重启内核；浏览器还可能缓存 DNS，换个无痕窗口再看。</li>
+      </ul>
+      <h2>怎么确认当前模式真的生效</h2>
+      <p>打开任意 IP 查询页面，看显示的出口地址。规则模式通常显示本地 IP，全局模式显示节点 IP，直连模式显示本地 IP。再配合客户端日志里的 mode 字段，就能确认切换成功。</p>
+      <p>模式只是分流方式，节点能不能用是另一回事。如果三种模式都连不上，先按节点排查的顺序检查订阅和节点状态，再回来看模式设置。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../clients/index.html">📂 返回「客户端教程」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-subscription-url-format.html">🔗 Clash 订阅链接是什么格式？怎么判断链接有效</a></li>
+          <li><a href="how-to-switch-nodes.html">🔀 如何切换 Clash 节点？策略组与手动选择说明</a></li>
+          <li><a href="proxy-on-but-no-web.html">🌐 系统代理开启后网页打不开？排查顺序</a></li>
+          <li><a href="clash-meta-vs-clash.html">⚖️ Clash 和 Clash Meta 有什么区别？该怎么选</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

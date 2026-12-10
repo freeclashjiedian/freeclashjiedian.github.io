@@ -187,8 +187,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://freeclashjiedian.github.io/articles/clash-proxy-modes.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://freeclashjiedian.github.io/articles/clash-subscription-url-format.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://freeclashjiedian.github.io/articles/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

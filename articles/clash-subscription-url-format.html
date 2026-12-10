@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🔗 Clash 订阅链接是什么格式？怎么判断链接有效 — 免费Clash节点</title>
+  <meta name="description" content="订阅链接是返回配置文件的网址，通常带 subscribe 路径和 token 参数。浏览器打开能返回 YAML 才算有效。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-subscription-url-format.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="🔗 Clash 订阅链接是什么格式？怎么判断链接有效 — 免费Clash节点">
+  <meta property="og:description" content="订阅链接是返回配置文件的网址，通常带 subscribe 路径和 token 参数。浏览器打开能返回 YAML 才算有效。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-subscription-url-format.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🔗 Clash 订阅链接是什么格式？怎么判断链接有效 — 免费Clash节点">
+  <meta name="twitter:description" content="订阅链接是返回配置文件的网址，通常带 subscribe 路径和 token 参数。浏览器打开能返回 YAML 才算有效。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html" aria-current="page">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../guides/index.html">常见问题</a> /
+        <span>正文</span>
+      </nav>
+      <h1>🔗 Clash 订阅链接是什么格式？怎么判断链接有效</h1>
+      <p class="subtle">更新于 2026-12-10 · 常见问题</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>很多人把「订阅链接」和「节点链接」混着叫。两者不是一回事：订阅链接是一个网址，客户端打开后拿到整份配置；节点链接只是单个节点的信息。导入 Clash 时用的通常是前者。</p>
+      <div class="callout mb"><strong>提示：</strong>本站订阅入口与节点表均为示例数据，不提供真实可连配置。请遵守当地法律法规。</div>
+      <h2>订阅链接一般长什么样</h2>
+      <p>常见形式是 https 开头的地址，路径里带 subscribe 或 client，后面跟一个 token 参数，例如：</p>
+      <ul>
+        <li><code>https://example.com/api/v1/client/subscribe?token=一串字符</code></li>
+        <li><code>https://example.com/subscribe?token=一串字符&amp;flag=clash</code></li>
+        <li><code>https://example.com/link/xxxx?clash=1</code></li>
+      </ul>
+      <p>共同点是：http 或 https 开头，带 token、uuid 之类的参数，浏览器直接打开会返回一段 YAML 文本，而不是网页。</p>
+      <h2>和 ss:// 、vmess:// 的区别</h2>
+      <p>ss://、vmess://、trojan://、hysteria2:// 这些是单个节点的分享链接，一条对应一个节点。Clash 更推荐用订阅 URL 导入整份配置，节点多、更新也方便。部分客户端支持粘贴单节点链接，但策略组和规则要自己补，日常不建议这么用。</p>
+      <h2>怎么判断链接是否有效</h2>
+      <ul>
+        <li>复制到浏览器无痕窗口打开，能下载或以文本形式显示以 <code>port:</code>、<code>proxies:</code> 开头的内容，说明链接可用。</li>
+        <li>返回登录页、404、一段 JSON 报错或普通 HTML 页面，说明链接失效或不是订阅地址。</li>
+        <li>检查有没有多余空格、换行。从聊天软件复制时最常见的问题就是链接被截断，token 少几位。</li>
+      </ul>
+      <h2>导入时的几个注意点</h2>
+      <ul>
+        <li>订阅链接等同于账号凭证，不要发到公开群组或截图里。</li>
+        <li>来源不明的订阅可以看到你的访问目标，敏感操作前先断开。</li>
+        <li>链接能用但节点全红，问题在节点侧，不是链接格式，按节点排查流程处理。</li>
+      </ul>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../guides/index.html">📂 返回「常见问题」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-proxy-modes.html">🧭 Clash 规则、全局、直连三种模式怎么选</a></li>
+          <li><a href="clash-subscribe-import-fail.html">🚫 Clash订阅导入失败怎么办？先分清是地址错误还是客户端问题</a></li>
+          <li><a href="subscription-expired.html">⏰ Clash订阅过期或无法更新怎么办？</a></li>
+          <li><a href="node-list-empty.html">📭 Clash 节点列表为空是什么原因</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>
