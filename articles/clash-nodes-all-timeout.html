@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>⏱️ Clash节点全部超时连不上？五个排查方向 — 免费Clash节点</title>
+  <meta name="description" content="节点列表里全部显示超时，通常不是每个节点同时挂了，而是订阅、系统时间、DNS、内核或本地网络其中一环出了问题。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-nodes-all-timeout.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="⏱️ Clash节点全部超时连不上？五个排查方向 — 免费Clash节点">
+  <meta property="og:description" content="节点列表里全部显示超时，通常不是每个节点同时挂了，而是订阅、系统时间、DNS、内核或本地网络其中一环出了问题。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-nodes-all-timeout.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="⏱️ Clash节点全部超时连不上？五个排查方向 — 免费Clash节点">
+  <meta name="twitter:description" content="节点全部超时先别急着重装。按订阅、时间、DNS、内核、网络五个方向排查，多数问题十分钟内能定位。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html" aria-current="page">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../guides/index.html">常见问题</a> /
+        <span>正文</span>
+      </nav>
+      <h1>⏱️ Clash节点全部超时连不上？五个排查方向</h1>
+      <p class="subtle">更新于 2026-12-13 · 常见问题</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>打开 Clash，节点列表从头拉到尾，每一条都显示超时，测速全部失败。遇到这种情况，很多人的第一反应是「节点全挂了」，然后开始到处找新订阅。实际上几十条节点同一时间全部失效的概率很低，更常见的是本地某一环出了问题，把整批节点一起拖下水。</p>
+      <div class="callout mb"><strong>提示：</strong>本站订阅入口与节点表均为示例数据，不提供真实可连配置。请遵守当地法律法规。</div>
+
+      <h2>先分清是「全部超时」还是「部分超时」</h2>
+      <ul>
+        <li><strong>全部超时</strong>：一条都不通，测速全红。问题几乎一定在本地——订阅没生效、内核没起来、网络被封。</li>
+        <li><strong>部分超时</strong>：有的通有的不通，同一地区扎堆挂。这才是节点侧的问题，换节点或换订阅能解决。</li>
+        <li><strong>测速超时但能上网</strong>：说明节点其实通着，只是测速地址被挡或者软件误报，属另一类问题。</li>
+      </ul>
+      <p>下面五个方向按「最可能、最容易查」的顺序排，建议从第一个开始逐条排除，不要跳着试。</p>
+
+      <h2>方向一：订阅本身没生效</h2>
+      <p>订阅是节点的来源。订阅失效或没更新成功，列表里显示的就是旧数据或者空配置，测速自然全部失败。</p>
+      <ul>
+        <li>回到订阅页面，手动点一次「更新」，看是否提示成功。</li>
+        <li>确认订阅地址能打开：把链接粘到浏览器，正常应返回一段文本或 YAML，而不是错误页或登录页。</li>
+        <li>检查订阅是否过期。到期后服务端会停止下发，客户端更新时拿到的是空内容。</li>
+        <li>更新后确认配置已被「启用」。有些客户端更新了订阅但没自动切换到新配置，列表还是旧的。</li>
+      </ul>
+      <p>这一步的判断标准很简单：更新成功且配置已启用，列表里的节点数量和名称发生了正常变化，才说明订阅这一环没问题。具体流程可对照<a href="clash-subscribe-update-fail.html">订阅更新失败的处理</a>。</p>
+
+      <h2>方向二：系统时间偏差过大</h2>
+      <p>这是最容易被忽略的一条。Clash 的很多节点走 TLS 加密，系统时间偏差超过几分钟，证书校验就会失败，表现就是全部节点握手不成功、测速超时。</p>
+      <ul>
+        <li>进入系统设置，把「自动设置时间」打开，等它同步一次。</li>
+        <li>同步后重启 Clash，再测一次。</li>
+        <li>双系统用户注意：Windows 和 Linux 交替启动，时间可能被改乱，回到系统里重新同步。</li>
+      </ul>
+      <p>时间问题有个典型特征：浏览器访问 https 网站会提示证书错误，而不只是 Clash 出问题。有这种现象时优先查这一条。</p>
+
+      <h2>方向三：DNS 解析失败</h2>
+      <p>节点地址是域名而不是 IP 时，客户端要先解析域名才能连接。DNS 被污染或本地 DNS 不可用，解析出来的地址是错的，连接自然全部超时。</p>
+      <ul>
+        <li>在客户端配置里检查 DNS 设置，是否有可用的 nameserver。</li>
+        <li>临时把系统 DNS 改成公共 DNS（如 223.5.5.5、8.8.8.8）再测。</li>
+        <li>路由器开启了「DNS 劫持」或家长控制功能时，先关掉再试。</li>
+        <li>命令行执行一次域名解析，看返回的地址是否正常、耗时是否过长。</li>
+      </ul>
+      <p>DNS 问题的特点是：能 ping 通 IP，但 ping 不通域名；或者解析结果指向一个明显不对的地址。修改 DNS 后记得清一次本地缓存再测。</p>
+
+      <h2>方向四：内核没启动或版本不兼容</h2>
+      <p>Clash 只是外壳，真正干活的是内核（Clash、Clash Meta/Mihomo、sing-box 等）。内核没起来，界面看着正常，实际一条节点都连不上。</p>
+      <ul>
+        <li>看客户端的日志或状态页，确认内核是否在运行、有没有报错。</li>
+        <li>内核报「unsupported protocol」之类的错误，说明配置里用了当前内核不支持的协议，换内核或者换配置。</li>
+        <li>Windows 上检查是否开了 TUN 模式但没装虚拟网卡驱动，导致全部流量走不通。</li>
+        <li>最近更新过客户端的话，回退一个版本试试，排除新版本兼容问题。</li>
+      </ul>
+      <p>内核问题的典型表现是：日志一片红、或者日志根本不动，节点列表能显示但测速没有返回。先把内核跑起来，再谈节点。</p>
+
+      <h2>方向五：本地网络与防火墙</h2>
+      <p>前面四层都正常，还是全部超时，就该怀疑出口网络了。</p>
+      <ul>
+        <li>换个网络对比：Wi-Fi 换成手机热点，如果热点下能连，问题在你的宽带或路由器。</li>
+        <li>公司网络、校园网、酒店网络常封代理端口，表现就是全部超时且没有任何报错。</li>
+        <li>安全软件、防火墙可能拦截客户端进程，临时退出安全软件再测一次。</li>
+        <li>路由器上开了「IPv6 优先」但节点只有 IPv4 时，连接会先走 IPv6 然后失败，关掉 IPv6 试试。</li>
+      </ul>
+      <p>这一步的关键是「换环境对比」。同一个客户端、同一份订阅，在不同网络下结果不同，就能锁定是网络的问题。系统代理开着但打不开网页的情况，可以参考<a href="proxy-on-but-no-web.html">系统代理排查</a>。</p>
+
+      <h2>按顺序排查的清单</h2>
+      <ol>
+        <li>更新订阅，确认配置已启用，节点数量有变化。</li>
+        <li>打开系统自动时间同步，重启客户端。</li>
+        <li>检查 DNS 设置，换公共 DNS 并清缓存。</li>
+        <li>看客户端日志，确认内核在运行、没有协议报错。</li>
+        <li>换一个网络（热点）对比，排查宽带、防火墙和 IPv6。</li>
+      </ol>
+      <p>五步走完，绝大多数「全部超时」都能定位到具体一环。如果五步都正常还是全红，那才需要考虑订阅源本身整体失效，换一个来源验证。</p>
+
+      <h2>常见问题</h2>
+      <ul>
+        <li><strong>节点全部超时，但切换成直连能上网，正常吗？</strong> 正常。直连不走节点，说明本地网络本身是通的，问题在代理链路，按上面五个方向查。</li>
+        <li><strong>早上能用，晚上全部超时，是什么原因？</strong> 晚高峰线路拥堵或被限速。属于节点侧负载问题，错峰使用或者准备备用订阅，不算故障。</li>
+        <li><strong>重装客户端能解决吗？</strong> 只有内核损坏或配置残留时才需要。多数情况下重装只是把订阅重新导入一遍，本质还是排查前四个方向。</li>
+        <li><strong>手机能连、电脑全部超时，怎么解释？</strong> 设备和系统环境不同。重点查电脑的系统时间、防火墙、TUN 模式和 DNS，与节点无关。</li>
+        <li><strong>所有节点都超时，会不会是订阅被墙了？</strong> 有可能。订阅地址本身被阻断时，客户端拿不到新配置。用浏览器直接打开订阅地址验证，打不开就是这个问题。</li>
+      </ul>
+
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../guides/index.html">📂 返回「常见问题」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-subscribe-update-fail.html">🔄 Clash订阅更新失败常见原因与处理步骤</a></li>
+          <li><a href="node-list-empty.html">📭 Clash 节点列表空白怎么办？</a></li>
+          <li><a href="clash-high-latency.html">🐢 Clash节点延迟高怎么办？先分清是本地网络还是节点本身</a></li>
+          <li><a href="proxy-on-but-no-web.html">🌐 系统代理开启后网页打不开？排查顺序</a></li>
+          <li><a href="yaml-config-error.html">🧩 Clash YAML 配置报错怎么处理？</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>
