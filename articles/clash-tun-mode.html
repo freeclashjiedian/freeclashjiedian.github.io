@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🖥️ Clash TUN 模式怎么开？虚拟网卡驱动安装说明 — 免费Clash节点</title>
+  <meta name="description" content="TUN 模式把系统所有流量都接管到 Clash，适合想给所有应用统一代理的用户。开启需要装虚拟网卡驱动，遇到权限或驱动问题按本文排查。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-tun-mode.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="🖥️ Clash TUN 模式怎么开？虚拟网卡驱动安装说明 — 免费Clash节点">
+  <meta property="og:description" content="TUN 模式把系统所有流量都接管到 Clash，适合想给所有应用统一代理的用户。开启需要装虚拟网卡驱动，遇到权限或驱动问题按本文排查。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-tun-mode.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🖥️ Clash TUN 模式怎么开？虚拟网卡驱动安装说明 — 免费Clash节点">
+  <meta name="twitter:description" content="TUN 模式把系统所有流量都接管到 Clash，适合想给所有应用统一代理的用户。开启需要装虚拟网卡驱动，遇到权限或驱动问题按本文排查。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html" aria-current="page">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../guides/index.html">常见问题</a> /
+        <span>正文</span>
+      </nav>
+      <h1>🖥️ Clash TUN 模式怎么开？虚拟网卡驱动安装说明</h1>
+      <p class="subtle">更新于 2026-12-17 · 客户端教程</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>TUN 模式是 Clash 的一种工作方式：它通过虚拟网卡把系统所有流量都先送到 Clash，再由 Clash 按规则分流。这样不管应用是否支持系统代理，都能走 Clash。想给浏览器、终端、游戏等所有程序统一代理，就可以考虑开启 TUN 模式。</p>
+<p>开启 TUN 模式需要一个虚拟网卡驱动。Windows 上一般是 wintun，macOS 和 Linux 则通过系统自带机制。安装前请先确认你有管理员权限，公司设备或学校设备可能限制虚拟网卡安装。</p>
+<h2>Windows 上开启 TUN 模式</h2>
+<p>以 Clash Verge、Clash for Windows 等常见客户端为例，开启 TUN 模式通常只需两个动作：装虚拟网卡、在设置里打开 TUN 开关。</p>
+<ul>
+<li>下载并安装 wintun 驱动。客户端一般会内置下载入口，按提示安装即可。</li>
+<li>安装完成后，打开 Clash 客户端，在设置里找到「TUN 模式」或「虚拟网卡」，开启它。</li>
+<li>部分客户端会提示安装服务或授权，按提示允许即可。</li>
+<li>开启后系统代理可能自动关闭，这很正常，TUN 已经接管了全部流量。</li>
+</ul>
+<p>开启 TUN 模式后，建议重新测速或打开一个国外网站验证。如果网页打不开，先关掉 TUN 模式恢复网络，再按下面排查。</p>
+<h2>macOS 上开启 TUN 模式</h2>
+<p>macOS 上 Clash 客户端（如 ClashX、Mihomo Party）同样提供 TUN 模式，但实现方式不同，通常不需要额外装 wintun。</p>
+<ul>
+<li>在客户端设置里找到「TUN 模式」或「增强模式」，开启即可。</li>
+<li>首次开启会要求输入管理员密码，用于创建虚拟网卡接口。</li>
+<li>部分客户端会提示安装帮助程序，允许即可。</li>
+</ul>
+<p>macOS 上开启 TUN 后，系统代理状态会显示为「关闭」，这是正常的，TUN 已经接管了系统流量。</p>
+<h2>Linux 上开启 TUN 模式</h2>
+<p>Linux 上 TUN 模式通常通过 Clash Premium 内核或 Clash Meta/Mihomo 提供，需要 root 权限或配置 systemd 服务。</p>
+<ul>
+<li>确认内核支持 TUN。原版 Clash 不支持 TUN，需换用 Meta/Mihomo。</li>
+<li>用 root 或 sudo 启动 Clash，或在 systemd 服务里配置 AmbientCapabilities。</li>
+<li>在配置文件中开启 tun.enable: true，并配置 dns-hijack。</li>
+</ul>
+<p>Linux 下 TUN 模式涉及更多网络细节，新手建议先在图形客户端里体验，熟悉后再手动配置。</p>
+<h2>开启 TUN 模式后连不上网怎么排查</h2>
+<p>开启 TUN 模式后，如果网页打不开、节点全部超时，按下面顺序排查：</p>
+<ul>
+<li><strong>虚拟网卡驱动是否正确安装</strong>。Windows 上检查设备管理器里有没有 wintun 接口，没有则重新安装驱动。</li>
+<li><strong>权限是否足够</strong>。Windows 上以管理员身份运行客户端，macOS 输入了正确的管理员密码。</li>
+<li><strong>系统代理是否残留</strong>。TUN 开启后，如果之前手动设置了系统代理，可能造成冲突，先把系统代理关掉再开 TUN。</li>
+<li><strong>是否有其他 VPN 或代理软件</strong>。同时开启多个接管全局流量的工具会冲突，先退出其他工具。</li>
+<li><strong>防火墙或安全软件拦截</strong>。部分安全软件会阻止虚拟网卡或 Clash 进程，先临时退出安全软件再试。</li>
+</ul>
+<p>如果以上都正常，还是连不上，可以查看客户端日志，重点看有没有 TUN 接口创建失败、权限不足或驱动加载失败的报错。根据报错信息对应处理即可。</p>
+<h2>什么时候不需要 TUN 模式</h2>
+<p>TUN 模式虽然方便，但也会增加一点系统开销，并且接管全局流量后排查问题更复杂。如果你只是想让浏览器走代理，系统代理模式已经足够，不必强上 TUN。只有在需要让不支持系统代理的应用（如某些终端工具、游戏）也走 Clash 时，TUN 模式才有必要。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../guides/index.html">📂 返回「常见问题」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-verge-import.html">clash-verge-import.html</a></li><li><a href="clash-meta-vs-clash.html">clash-meta-vs-clash.html</a></li><li><a href="clash-nodes-all-timeout.html">clash-nodes-all-timeout.html</a></li><li><a href="windows-import-clash.html">windows-import-clash.html</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>⚖️ Clash 节点负载均衡与故障转移怎么配置 — 免费Clash节点</title>
+  <meta name="description" content="负载均衡把流量分摊到多条节点，故障转移在节点挂掉时自动切换。两者结合能让 Clash 更稳，适合多节点订阅。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-load-balance.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="⚖️ Clash 节点负载均衡与故障转移怎么配置 — 免费Clash节点">
+  <meta property="og:description" content="负载均衡把流量分摊到多条节点，故障转移在节点挂掉时自动切换。两者结合能让 Clash 更稳，适合多节点订阅。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-load-balance.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="⚖️ Clash 节点负载均衡与故障转移怎么配置 — 免费Clash节点">
+  <meta name="twitter:description" content="负载均衡把流量分摊到多条节点，故障转移在节点挂掉时自动切换。两者结合能让 Clash 更稳，适合多节点订阅。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html" aria-current="page">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../guides/index.html">常见问题</a> /
+        <span>正文</span>
+      </nav>
+      <h1>⚖️ Clash 节点负载均衡与故障转移怎么配置</h1>
+      <p class="subtle">更新于 2026-12-17 · 客户端教程</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>Clash 订阅里有几十条节点，手动切换太麻烦，自动选择又可能把流量都压在一条线路上。负载均衡和故障转移能解决这个问题：负载均衡把流量分摊到多条节点，避免单线拥堵；故障转移在节点挂掉时自动切换，保证可用性。两者结合，Clash 用起来更稳。</p>
+<h2>负载均衡和故障转移的区别</h2>
+<p>负载均衡和故障转移都是策略组，但工作方式不同：</p>
+<ul>
+<li><strong>负载均衡</strong>：把流量轮流或按哈希分配到组内多个节点，适合多线程下载、多设备共用等场景，避免单线过载。</li>
+<li><strong>故障转移</strong>：优先用第一个节点，挂了就切下一个，适合主备场景，保证任何时候都有可用节点。</li>
+</ul>
+<p>负载均衡追求「分摊压力」，故障转移追求「高可用」。日常使用中，两者可以结合：用负载均衡分摊流量，用故障转移保证兜底。</p>
+<h2>负载均衡怎么配置</h2>
+<p>负载均衡在 Clash 配置文件的 proxy-groups 部分配置，type 设为 load-balance。</p>
+<ul>
+<li>type: load-balance</li>
+<li>proxies: 节点列表，可以是节点名或节点引用。</li>
+<li>strategy: consistent-hashing 或 round-robin。consistent-hashing 让同一目标地址走同一节点，适合需要固定 IP 的场景；round-robin 按顺序轮流，适合多线程下载。</li>
+<li>url 和 interval 用于健康检查，客户端定期测速，把不健康的节点剔除。</li>
+</ul>
+<p>配置示例：把香港、日本、新加坡的节点放进一个负载均衡组，strategy 用 round-robin，interval 300 秒。客户端会把流量轮流分配到这三条节点，某条挂了自动剔除。</p>
+<h2>故障转移怎么配置</h2>
+<p>故障转移在 proxy-groups 里 type 设为 fallback。</p>
+<ul>
+<li>type: fallback</li>
+<li>proxies: 节点列表，按优先级排序，第一个最优先。</li>
+<li>url 和 interval 用于健康检查，客户端定期测速，发现当前节点不健康就切下一个。</li>
+</ul>
+<p>配置示例：把香港节点放第一个，日本节点放第二个，美国节点放第三个。客户端优先用香港，香港挂了自动切日本，日本挂了自动切美国。</p>
+<h2>负载均衡 + 故障转移组合</h2>
+<p>负载均衡和故障转移可以嵌套使用，兼顾分摊压力和高可用。比如先按地区做故障转移组，每个地区组内做负载均衡；或先做负载均衡组，再把负载均衡组放进故障转移组兜底。</p>
+<p>一个常见的组合是：最外层是「节点选择」组，type 为 select，让用户手动挑地区；每个地区组内是负载均衡，分摊流量；再配一个「自动选择」组，type 为 url-test，作为兜底。这样既有手动灵活性，又有自动分摊和故障转移。</p>
+<h2>配置时的注意事项</h2>
+<p>配置负载均衡和故障转移时，有几点要注意：</p>
+<ul>
+<li>健康检查的 url 和 interval 要合理。url 一般用 http://www.gstatic.com/generate_204，interval 默认 300 秒，太短会增加流量开销。</li>
+<li>负载均衡的 strategy 要选对。需要固定 IP 用 consistent-hashing，多线程下载用 round-robin。</li>
+<li>故障转移的 proxies 顺序要按优先级排，最可靠的放前面。</li>
+<li>不要把太多节点放进一个组，组内节点太多会增加健康检查的开销，一般 5-10 条即可。</li>
+</ul>
+<p>配置好后保存并重载配置，在客户端界面手动触发几次切换，验证负载均衡和故障转移是否按预期工作。如果某条节点挂了，看客户端是否自动剔除或切换，确认配置生效。</p>
+<h2>什么时候不需要负载均衡</h2>
+<p>负载均衡适合多线程下载、多设备共用等场景，但对普通浏览网页来说，自动选择（url-test）已经足够。负载均衡会把流量分摊到多条节点，如果某条节点质量差，反而影响体验。日常使用中，建议先试试自动选择，不够用了再上负载均衡。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../guides/index.html">📂 返回「常见问题」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-proxy-group.html">clash-proxy-group.html</a></li><li><a href="how-to-switch-nodes.html">how-to-switch-nodes.html</a></li><li><a href="clash-nodes-all-timeout.html">clash-nodes-all-timeout.html</a></li><li><a href="clash-config-backup.html">clash-config-backup.html</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

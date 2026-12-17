@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>💾 Clash 配置文件备份与恢复怎么做 — 免费Clash节点</title>
+  <meta name="description" content="换设备、重装系统或升级客户端前，先把 Clash 配置文件备份好，恢复时直接导入即可，不用重新配置。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-config-backup.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="💾 Clash 配置文件备份与恢复怎么做 — 免费Clash节点">
+  <meta property="og:description" content="换设备、重装系统或升级客户端前，先把 Clash 配置文件备份好，恢复时直接导入即可，不用重新配置。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-config-backup.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="💾 Clash 配置文件备份与恢复怎么做 — 免费Clash节点">
+  <meta name="twitter:description" content="换设备、重装系统或升级客户端前，先把 Clash 配置文件备份好，恢复时直接导入即可，不用重新配置。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html" aria-current="page">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../guides/index.html">常见问题</a> /
+        <span>正文</span>
+      </nav>
+      <h1>💾 Clash 配置文件备份与恢复怎么做</h1>
+      <p class="subtle">更新于 2026-12-17 · 客户端教程</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>换电脑、重装系统、升级客户端或换 Clash 内核时，如果没有备份，所有节点、策略组和规则都得重新配一遍。备份配置文件能把这些工作量省下来。本文说明 Clash 配置文件怎么备份、怎么恢复，以及备份时要注意什么。</p>
+<h2>Clash 配置文件在哪里</h2>
+<p>不同客户端存放配置文件的位置不同，但思路一致：找到客户端的配置目录，把里面的 YAML 文件复制出来即可。</p>
+<ul>
+<li><strong>Clash Verge</strong>：Windows 一般在 C:\Users\用户名\AppData\Roaming\io.github.clash-verge-rev.clash-verge\profiles\，macOS 在 ~/Library/Application Support/io.github.clash-verge-rev.clash-verge/profiles/。</li>
+<li><strong>Clash for Windows</strong>：Windows 在 C:\Users\用户名\.config\clash\profiles\。</li>
+<li><strong>ClashX</strong>：macOS 在 ~/.config/clash/profiles/ 或 ~/Library/Application Support/ClashX/profiles/。</li>
+<li><strong>OpenClash</strong>：一般在路由器的 /etc/openclash/config/ 或 /etc/openclash/。</li>
+</ul>
+<p>找到配置目录后，把里面的 .yaml 文件（有时还有 .yml）复制到安全位置，如云盘、U 盘或另一台设备。不要只复制订阅链接，订阅链接只是入口，真正的节点和策略组都在 YAML 文件里。</p>
+<h2>备份时要注意什么</h2>
+<p>备份配置文件很简单，但有几点要注意，否则恢复时可能出问题：</p>
+<ul>
+<li>备份完整目录，而不是只复制一个文件。有些客户端会把多个配置或缓存文件放在同一目录，漏掉一个可能影响恢复。</li>
+<li>备份前确认当前配置是能用的。如果当前配置已经报错，备份的也是坏配置，恢复后照样报错。</li>
+<li>不要把配置文件发到公共网盘或群聊，里面包含节点地址和订阅链接，相当于把你的代理入口公开了。</li>
+<li>如果配置里有自定义规则或脚本，一并备份。</li>
+</ul>
+<p>备份频率建议：每次改动配置后备份一次；换设备或重装系统前再备份一次。这样即使出问题，也能快速回到上一个可用的状态。</p>
+<h2>恢复配置文件</h2>
+<p>恢复配置文件就是备份的逆过程：把备份的 YAML 文件放回客户端的配置目录，然后让客户端重新加载。</p>
+<ul>
+<li>先关闭客户端，避免文件被占用。</li>
+<li>把备份的 .yaml 文件复制到客户端的配置目录，覆盖同名文件或新建。</li>
+<li>重新启动客户端，在配置列表里选择刚恢复的配置，点「启用」或「使用」。</li>
+<li>启动后测速或打开网页验证，确认节点能连、规则生效。</li>
+</ul>
+<p>如果恢复后客户端报错，先检查 YAML 语法是否正确。YAML 对缩进敏感，复制过程中如果多了空格或少了换行，客户端会解析失败。可以用在线 YAML 校验工具先检查一遍，再导入客户端。</p>
+<h2>跨客户端恢复</h2>
+<p>如果你从 Clash for Windows 换到 Clash Verge，或从 ClashX 换到 Mihomo Party，配置文件不一定能直接用。不同客户端支持的字段、策略组类型和内核版本有差异。</p>
+<ul>
+<li>先用文本编辑器打开备份的 YAML，看看有没有客户端特有的字段，比如 cfw- 或 verge- 开头的配置。这些字段在其他客户端可能不识别，可以删掉或改成通用字段。</li>
+<li>检查 proxies、proxy-groups 和 rules 三部分是否完整。这三部分是核心，只要它们完整，客户端一般能识别。</li>
+<li>如果客户端报错「unsupported protocol」，说明配置里用了当前内核不支持的协议，换内核或删掉对应节点。</li>
+</ul>
+<p>跨客户端恢复的本质是把 YAML 里客户端无关的部分保留下来，把客户端特有的部分替换掉。只要 proxies、proxy-groups、rules 完整，换个客户端也能用。</p>
+<h2>什么时候不需要备份</h2>
+<p>如果你只用订阅链接，客户端每次启动都会从订阅链接拉取最新配置，本地 YAML 只是缓存。这种情况下备份意义不大，只要记住订阅链接即可。但如果你有自定义规则、策略组或修改过的配置，备份就很有必要，因为订阅更新会覆盖本地改动。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../guides/index.html">📂 返回「常见问题」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-verge-import.html">clash-verge-import.html</a></li><li><a href="clash-meta-vs-clash.html">clash-meta-vs-clash.html</a></li><li><a href="clash-subscribe-import-fail.html">clash-subscribe-import-fail.html</a></li><li><a href="yaml-config-error.html">yaml-config-error.html</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

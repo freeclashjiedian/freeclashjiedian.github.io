@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>⚙️ Clash 内核版本不兼容怎么办 — 免费Clash节点</title>
+  <meta name="description" content="Clash 客户端提示内核版本不兼容或配置文件报错 unsupported protocol，通常是内核太旧或配置用了新特性。升级内核或换用 Meta/Mihomo 可解决。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-kernel-version.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="⚙️ Clash 内核版本不兼容怎么办 — 免费Clash节点">
+  <meta property="og:description" content="Clash 客户端提示内核版本不兼容或配置文件报错 unsupported protocol，通常是内核太旧或配置用了新特性。升级内核或换用 Meta/Mihomo 可解决。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-kernel-version.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="⚙️ Clash 内核版本不兼容怎么办 — 免费Clash节点">
+  <meta name="twitter:description" content="Clash 客户端提示内核版本不兼容或配置文件报错 unsupported protocol，通常是内核太旧或配置用了新特性。升级内核或换用 Meta/Mihomo 可解决。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html" aria-current="page">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../guides/index.html">常见问题</a> /
+        <span>正文</span>
+      </nav>
+      <h1>⚙️ Clash 内核版本不兼容怎么办</h1>
+      <p class="subtle">更新于 2026-12-17 · 客户端教程</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>打开 Clash 客户端，突然提示「内核版本不兼容」或配置文件报错「unsupported protocol」，节点全部连不上。这种情况一般是客户端内置的内核版本太旧，不支持配置文件里用的新协议或新字段。解决思路很明确：升级内核，或换用支持新特性的内核。</p>
+<h2>什么是 Clash 内核</h2>
+<p>Clash 客户端其实分两层：外壳和内核。外壳是用户界面，负责显示节点、测速、切换配置；内核是真正干活的程序，负责解析配置、建立连接、转发流量。外壳和内核可以分开更新，外壳新不代表内核新，反过来也一样。</p>
+<p>常见的 Clash 内核有原版 Clash、Clash Premium、Clash Meta（现更名 Mihomo）、sing-box 等。原版 Clash 功能较老，支持的协议少；Meta/Mihomo 和 sing-box 支持更多新协议和新特性。如果你的配置文件用了新协议（如 Hysteria2、TUIC、VLESS Reality），原版 Clash 内核就会报「unsupported protocol」。</p>
+<h2>怎么查看当前内核版本</h2>
+<p>查看内核版本的方法因客户端而异，但一般都在设置或关于页面：</p>
+<ul>
+<li>Clash Verge：设置 → Clash 内核，能看到当前内核类型和版本。</li>
+<li>Clash for Windows：设置 → 关于，能看到内核版本。</li>
+<li>ClashX：菜单栏图标 → 偏好设置 → 关于，能看到内核版本。</li>
+<li>OpenClash：插件页面会显示内核版本。</li>
+</ul>
+<p>如果看不到版本号，也可以看内核类型。如果内核是原版 Clash 或 Clash Premium，而配置里用了 Hysteria2、TUIC、VLESS Reality 等新协议，基本可以确定是内核太旧。</p>
+<h2>解决方案一：升级内核</h2>
+<p>如果客户端支持更换内核，最直接的解决方案是升级到支持新协议的内核，如 Meta/Mihomo 或 sing-box。</p>
+<ul>
+<li>Clash Verge：设置 → Clash 内核，选择「Clash Meta」或「Mihomo」，客户端会自动下载并切换。</li>
+<li>Clash for Windows：CFW 本身不支持更换内核，需换用 Clash Verge 或其他支持 Meta 内核的客户端。</li>
+<li>ClashX：ClashX 内置的是 Clash Premium 内核，不支持 Meta。需换用 Mihomo Party 或其他支持 Meta 的客户端。</li>
+</ul>
+<p>升级内核后，重载配置，「unsupported protocol」报错应该消失，节点恢复正常。如果还有报错，看报错信息里提到的具体协议，确认新内核是否支持。</p>
+<h2>解决方案二：修改配置文件</h2>
+<p>如果暂时不想换内核，可以修改配置文件，把新协议节点删掉或替换为旧协议节点。</p>
+<ul>
+<li>用文本编辑器打开配置 YAML，找到 proxies 部分。</li>
+<li>删掉 type 为 hysteria2、tuic、vless 等新协议的节点，保留 vmess、ss、trojan 等旧协议节点。</li>
+<li>保存后重载配置。</li>
+</ul>
+<p>这种方案的缺点是节点数量减少，可用性下降。如果你的订阅里大部分节点都是新协议，删掉后可能没几个节点可用，不如直接升级内核。</p>
+<h2>解决方案三：换客户端</h2>
+<p>如果当前客户端不支持更换内核，也不想改配置，可以换用支持新内核的客户端。比如从 Clash for Windows 换到 Clash Verge，从 ClashX 换到 Mihomo Party。新客户端一般内置 Meta/Mihomo 内核，支持更多新协议。</p>
+<p>换客户端时，先把原客户端的配置文件备份好，再导入新客户端。导入后检查 proxies、proxy-groups、rules 是否完整，确认无误后再启用。</p>
+<h2>怎么避免内核不兼容</h2>
+<p>内核不兼容的问题，可以通过几个习惯避免：</p>
+<ul>
+<li>定期更新客户端，让内核保持最新。</li>
+<li>订阅链接如果提供多种格式，优先选 Clash Meta 或通用格式，避免选只支持原版 Clash 的格式。</li>
+<li>手动编辑配置时，尽量用广泛支持的协议和字段，避免用太新的特性。</li>
+<li>换客户端或升级内核前，先备份配置，出问题能快速回退。</li>
+</ul>
+<p>内核不兼容的本质是「配置用了新特性，但内核太旧」。只要保持内核更新，或让配置尽量用旧协议，就能避免大部分问题。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../guides/index.html">📂 返回「常见问题」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-meta-vs-clash.html">clash-meta-vs-clash.html</a></li><li><a href="clash-verge-import.html">clash-verge-import.html</a></li><li><a href="clash-config-backup.html">clash-config-backup.html</a></li><li><a href="yaml-config-error.html">yaml-config-error.html</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

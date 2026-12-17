@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🔀 多个 VPN 软件同时开启，Clash 冲突怎么排查 — 免费Clash节点</title>
+  <meta name="description" content="Clash 和其他 VPN 或代理软件同时接管全局流量时会冲突，导致连不上或部分应用不走代理。排查顺序和解决思路如下。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-multi-vpn-conflict.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="🔀 多个 VPN 软件同时开启，Clash 冲突怎么排查 — 免费Clash节点">
+  <meta property="og:description" content="Clash 和其他 VPN 或代理软件同时接管全局流量时会冲突，导致连不上或部分应用不走代理。排查顺序和解决思路如下。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-multi-vpn-conflict.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🔀 多个 VPN 软件同时开启，Clash 冲突怎么排查 — 免费Clash节点">
+  <meta name="twitter:description" content="Clash 和其他 VPN 或代理软件同时接管全局流量时会冲突，导致连不上或部分应用不走代理。排查顺序和解决思路如下。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html" aria-current="page">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../guides/index.html">常见问题</a> /
+        <span>正文</span>
+      </nav>
+      <h1>🔀 多个 VPN 软件同时开启，Clash 冲突怎么排查</h1>
+      <p class="subtle">更新于 2026-12-17 · 常见问题</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>电脑上装了 Clash，又装了其他 VPN 或代理工具，两个都开着，结果网页打不开或部分应用不走代理。这是典型的「多 VPN 冲突」：两个工具都想接管全局流量，互相干扰，导致谁都工作不正常。排查这类问题，关键是先确认谁在接管流量，再决定留哪个。</p>
+<h2>冲突的典型表现</h2>
+<p>多 VPN 冲突的表现比较统一，容易识别：</p>
+<ul>
+<li>网页打不开，但关闭其中一个 VPN 后恢复正常。</li>
+<li>部分应用能上网，部分应用不能，比如浏览器能上但终端不能。</li>
+<li>Clash 节点全部超时，但单独开另一个 VPN 能连。</li>
+<li>系统代理开了，但 curl 或 wget 走不通。</li>
+</ul>
+<p>这些现象说明两个 VPN 在抢流量，系统不知道把包发给谁。排查时先不要同时开两个，只留一个验证，确认是哪个的问题。</p>
+<h2>排查顺序</h2>
+<p>遇到多 VPN 冲突，按下面顺序排查，不要乱试：</p>
+<ul>
+<li><strong>先关闭所有 VPN 和代理工具</strong>，确认本地网络正常，浏览器能打开网页。</li>
+<li><strong>单独开启 Clash</strong>，不开其他 VPN，测速并打开网页，确认 Clash 本身正常。</li>
+<li><strong>单独开启另一个 VPN</strong>，不开 Clash，确认另一个 VPN 本身正常。</li>
+<li><strong>再同时开启两个</strong>，观察问题是否复现。如果问题只在同时开启时出现，就是冲突。</li>
+</ul>
+<p>这个顺序的核心是「隔离变量」。先确认每个工具单独工作时正常，再确认同时开启时出问题，才能下结论。</p>
+<h2>解决方案</h2>
+<p>多 VPN 冲突没有一键修复的办法，但可以通过几种方式规避：</p>
+<ul>
+<li><strong>只留一个 VPN 工具</strong>。这是最简单的办法，把不用的那个退出或卸载，避免冲突。</li>
+<li><strong>让 Clash 走系统代理，另一个 VPN 走 TUN</strong>。如果另一个 VPN 必须用 TUN 模式，让 Clash 只接管浏览器流量（系统代理），另一个 VPN 接管其他流量。</li>
+<li><strong>用路由规则分流</strong>。高级用户可以在 Clash 配置里写规则，让特定应用或域名走另一个 VPN，其余走 Clash。这需要对 Clash 规则和另一个 VPN 的路由表都熟悉。</li>
+<li><strong>虚拟机或容器隔离</strong>。把另一个 VPN 装在虚拟机或容器里，物理机只跑 Clash，彻底隔离。</li>
+</ul>
+<p>对大多数用户，最实用的方案是「只留一个」。如果确实需要同时用两个，让 Clash 走系统代理，另一个 VPN 走 TUN，能减少大部分冲突。</p>
+<h2>常见误区</h2>
+<p>排查多 VPN 冲突时，有几个误区容易让人走弯路：</p>
+<ul>
+<li>以为 Clash 坏了，反复重装。其实 Clash 本身没问题，是另一个 VPN 在抢流量。</li>
+<li>以为节点全挂了，急着换订阅。先关闭另一个 VPN，节点可能就恢复了。</li>
+<li>以为系统代理设置错了，反复改代理地址。问题不在代理地址，在流量被另一个 VPN 截胡了。</li>
+</ul>
+<p>遇到多 VPN 冲突，先别急着重装或换节点，按上面的顺序排查，多数情况十分钟内能定位。</p>
+<h2>什么时候确实需要同时用两个 VPN</h2>
+<p>有些场景确实需要同时用两个 VPN，比如一个 VPN 用于访问公司内网，另一个用于访问国外网站。这种情况下，建议用路由规则分流：在 Clash 配置里写规则，让公司内网域名走公司 VPN，其余走 Clash。或者让公司 VPN 走 TUN，Clash 只接管浏览器流量。具体配置取决于公司 VPN 的类型和你的需求，没有通用方案。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../guides/index.html">📂 返回「常见问题」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-nodes-all-timeout.html">clash-nodes-all-timeout.html</a></li><li><a href="proxy-on-but-no-web.html">proxy-on-but-no-web.html</a></li><li><a href="clash-tun-mode.html">clash-tun-mode.html</a></li><li><a href="clash-high-latency.html">clash-high-latency.html</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

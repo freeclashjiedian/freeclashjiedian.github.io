@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🔍 Clash 日志怎么看、怎么排查报错 — 免费Clash节点</title>
+  <meta name="description" content="Clash 出问题时，日志是最直接的线索。本文说明日志在哪里看、常见报错含义，以及怎么根据日志定位问题。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-log-debug.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="🔍 Clash 日志怎么看、怎么排查报错 — 免费Clash节点">
+  <meta property="og:description" content="Clash 出问题时，日志是最直接的线索。本文说明日志在哪里看、常见报错含义，以及怎么根据日志定位问题。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-log-debug.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🔍 Clash 日志怎么看、怎么排查报错 — 免费Clash节点">
+  <meta name="twitter:description" content="Clash 出问题时，日志是最直接的线索。本文说明日志在哪里看、常见报错含义，以及怎么根据日志定位问题。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html" aria-current="page">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../guides/index.html">常见问题</a> /
+        <span>正文</span>
+      </nav>
+      <h1>🔍 Clash 日志怎么看、怎么排查报错</h1>
+      <p class="subtle">更新于 2026-12-17 · 常见问题</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>Clash 出问题时，界面上的提示往往很简略，看不出具体原因。这时候最有用的是日志：它记录了客户端从启动到运行的每一步，哪里报错、哪里超时，都写得清清楚楚。学会看日志，大部分 Clash 问题都能自己定位。</p>
+<h2>日志在哪里看</h2>
+<p>不同客户端看日志的入口不同，但一般都在设置或主界面：</p>
+<ul>
+<li>Clash Verge：主界面左侧有「日志」标签，点进去就能看到实时日志。</li>
+<li>Clash for Windows：主界面底部有日志区域，或设置里有「打开日志文件夹」。</li>
+<li>ClashX：菜单栏图标 → 显示日志，或 ~/Library/Logs/ClashX/。</li>
+<li>OpenClash：插件页面有「日志」标签。</li>
+</ul>
+<p>日志一般按时间倒序排列，最新的一条在最上面。出问题后，先看最新的几条日志，往往就能找到线索。</p>
+<h2>常见报错含义</h2>
+<p>Clash 日志里常见的报错有这几类，每类对应不同的排查方向：</p>
+<ul>
+<li><strong>unsupported protocol</strong>：配置里用了当前内核不支持的协议，换内核或删掉对应节点。</li>
+<li><strong>dial tcp timeout</strong>：连接目标超时，可能是节点挂了、网络不通或 DNS 解析失败。</li>
+<li><strong>connection refused</strong>：目标拒绝连接，可能是节点端口不对或防火墙拦截。</li>
+<li><strong>TLS handshake failure</strong>：TLS 握手失败，可能是系统时间不对、证书问题或节点配置错误。</li>
+<li><strong>YAML parse error</strong>：配置文件语法错误，检查缩进和特殊字符。</li>
+<li><strong>permission denied</strong>：权限不足，TUN 模式或虚拟网卡需要管理员权限。</li>
+</ul>
+<p>看到报错后，先别急着改配置，把报错信息完整读一遍，理解它在说什么。很多报错信息里已经包含了排查方向，比如「dial tcp 1.2.3.4:443 timeout」说明连 1.2.3.4:443 超时，先 ping 这个地址看通不通。</p>
+<h2>怎么根据日志定位问题</h2>
+<p>根据日志定位问题，建议按下面顺序：</p>
+<ul>
+<li><strong>先看最新日志</strong>。问题发生后，最新的日志最相关，先看它。</li>
+<li><strong>找关键词</strong>。在日志里搜 error、fail、timeout、refused 等关键词，快速定位报错。</li>
+<li><strong>看上下文</strong>。找到报错后，往上翻几条，看看报错前发生了什么，往往能找到原因。</li>
+<li><strong>对照时间</strong>。如果问题只在特定时间出现，看那个时间段的日志，看有什么变化。</li>
+</ul>
+<p>举个例子：日志里出现「dial tcp 1.2.3.4:443 timeout」，说明连 1.2.3.4:443 超时。先 ping 1.2.3.4，如果不通，说明节点挂了或网络不通；如果通，说明可能是 Clash 的 DNS 或路由有问题。再往上翻，看 DNS 解析是否正常，路由规则是否正确。</p>
+<h2>日志级别</h2>
+<p>Clash 日志分几个级别，从详细到简略：debug、info、warning、error。默认一般是 info，出问题时可以临时调到 debug，看更详细的信息。</p>
+<ul>
+<li>debug：最详细，记录每一步操作，适合排查疑难问题。</li>
+<li>info：常规信息，记录启动、连接、切换等关键事件。</li>
+<li>warning：警告，记录可能有问题但不影响运行的事件。</li>
+<li>error：错误，记录导致功能异常的事件。</li>
+</ul>
+<p>排查问题时，先把日志级别调到 debug，重现问题，再看日志。定位后调回 info，避免日志太多影响性能。</p>
+<h2>日志太多怎么办</h2>
+<p>Clash 日志默认会记录所有连接，节点多时日志量很大，翻起来费劲。可以用几个技巧减少干扰：</p>
+<ul>
+<li>临时关闭日志，只保留 error 级别。</li>
+<li>在日志页面用搜索功能，搜关键词。</li>
+<li>把日志保存到文件，用文本编辑器打开，搜索更方便。</li>
+</ul>
+<p>日志是排查 Clash 问题的利器，但也要会用。先看最新日志，找关键词，看上下文，对照时间，多数问题都能快速定位。如果日志里看不出线索，可以把关键报错信息复制下来，去搜索引擎或社区问问，一般都能找到答案。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../guides/index.html">📂 返回「常见问题」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-nodes-all-timeout.html">clash-nodes-all-timeout.html</a></li><li><a href="yaml-config-error.html">yaml-config-error.html</a></li><li><a href="clash-kernel-version.html">clash-kernel-version.html</a></li><li><a href="clash-multi-vpn-conflict.html">clash-multi-vpn-conflict.html</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

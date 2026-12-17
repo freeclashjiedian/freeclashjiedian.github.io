@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🧩 Clash 配置文件出现未识别协议/字段怎么处理 — 免费Clash节点</title>
+  <meta name="description" content="Clash 配置文件里出现未识别的协议或字段，客户端报错或忽略，一般是内核太旧或配置格式不对。处理方法如下。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-unknown-protocol.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="🧩 Clash 配置文件出现未识别协议/字段怎么处理 — 免费Clash节点">
+  <meta property="og:description" content="Clash 配置文件里出现未识别的协议或字段，客户端报错或忽略，一般是内核太旧或配置格式不对。处理方法如下。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-unknown-protocol.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🧩 Clash 配置文件出现未识别协议/字段怎么处理 — 免费Clash节点">
+  <meta name="twitter:description" content="Clash 配置文件里出现未识别的协议或字段，客户端报错或忽略，一般是内核太旧或配置格式不对。处理方法如下。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html" aria-current="page">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../guides/index.html">常见问题</a> /
+        <span>正文</span>
+      </nav>
+      <h1>🧩 Clash 配置文件出现未识别协议/字段怎么处理</h1>
+      <p class="subtle">更新于 2026-12-17 · 常见问题</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>Clash 配置文件里出现「未识别的协议」或「未识别的字段」，客户端要么报错，要么直接忽略，导致节点缺失或配置不生效。这种情况一般有两种原因：内核太旧不支持新协议，或配置文件格式不对。处理方法因原因而异。</p>
+<h2>未识别协议</h2>
+<p>「未识别的协议」一般指配置文件的 proxies 部分，某个节点的 type 字段是内核不认识的协议。比如配置里写了 type: hysteria2，但内核是原版 Clash，不支持 Hysteria2，就会报「unsupported protocol」或「未识别的协议」。</p>
+<p>处理方法：</p>
+<ul>
+<li>升级内核到支持该协议的版本，如 Meta/Mihomo 或 sing-box。</li>
+<li>或删掉该节点，保留内核支持的协议节点。</li>
+<li>或换用支持该协议的客户端。</li>
+</ul>
+<p>未识别协议的本质是「配置用了新特性，内核太旧」。只要内核够新，或配置里只用旧协议，就能避免。</p>
+<h2>未识别字段</h2>
+<p>「未识别字段」一般指配置文件里某个字段是客户端不认识的，比如客户端特有的字段在其他客户端里出现，或字段名拼写错误。客户端一般会忽略这些字段，但有时会报错。</p>
+<p>处理方法：</p>
+<ul>
+<li>检查字段名是否拼写正确，YAML 对大小写敏感，比如 Proxy 和 proxy 是不同的。</li>
+<li>检查字段是否是客户端特有的，比如 cfw- 或 verge- 开头的字段，在其他客户端里不识别，可以删掉。</li>
+<li>检查字段是否是新版本的特性，旧版本客户端不支持，升级客户端或删掉该字段。</li>
+</ul>
+<p>未识别字段一般不影响核心功能，客户端会忽略它们继续运行。但如果字段是 proxies、proxy-groups 或 rules 里的关键字段，忽略后可能导致节点缺失或规则不生效，需要仔细检查。</p>
+<h2>怎么定位未识别协议/字段</h2>
+<p>定位未识别协议或字段，最有效的方法是看日志。客户端启动时会解析配置文件，遇到不认识的协议或字段会在日志里记录。</p>
+<ul>
+<li>打开客户端日志，看有没有「unsupported protocol」「unknown field」或类似报错。</li>
+<li>找到报错后，看报错信息里提到的协议名或字段名，去配置文件里搜索，定位到具体位置。</li>
+<li>确认该协议或字段是否必需，必需则升级内核或换客户端，不必需则删掉。</li>
+</ul>
+<p>如果日志里没明确报错，但节点缺失或配置不生效，可以分段排查：先注释掉 proxies 里的一半节点，看是否正常；再逐步缩小范围，定位到具体节点或字段。</p>
+<h2>怎么避免未识别协议/字段</h2>
+<p>避免未识别协议或字段，主要靠几个习惯：</p>
+<ul>
+<li>定期更新客户端和内核，保持对新协议的支持。</li>
+<li>订阅链接如果提供多种格式，优先选 Clash Meta 或通用格式，避免选只支持原版 Clash 的格式。</li>
+<li>手动编辑配置时，尽量用广泛支持的协议和字段，避免用太新的特性。</li>
+<li>从其他客户端导入配置时，先检查有没有客户端特有的字段，删掉或改成通用字段。</li>
+</ul>
+<p>未识别协议或字段的问题，本质是「配置和内核不匹配」。只要保持内核更新，或让配置尽量用广泛支持的协议和字段，就能避免大部分问题。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../guides/index.html">📂 返回「常见问题」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-kernel-version.html">clash-kernel-version.html</a></li><li><a href="clash-meta-vs-clash.html">clash-meta-vs-clash.html</a></li><li><a href="yaml-config-error.html">yaml-config-error.html</a></li><li><a href="clash-config-backup.html">clash-config-backup.html</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

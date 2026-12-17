@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🚀 Clash 开机自启与服务模式怎么设置（Windows） — 免费Clash节点</title>
+  <meta name="description" content="Clash 开机自启让你不用每次手动启动，服务模式让 Clash 在后台运行不弹窗。Windows 上两种方式的设置方法如下。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-auto-start.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="🚀 Clash 开机自启与服务模式怎么设置（Windows） — 免费Clash节点">
+  <meta property="og:description" content="Clash 开机自启让你不用每次手动启动，服务模式让 Clash 在后台运行不弹窗。Windows 上两种方式的设置方法如下。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-auto-start.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🚀 Clash 开机自启与服务模式怎么设置（Windows） — 免费Clash节点">
+  <meta name="twitter:description" content="Clash 开机自启让你不用每次手动启动，服务模式让 Clash 在后台运行不弹窗。Windows 上两种方式的设置方法如下。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html" aria-current="page">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../guides/index.html">常见问题</a> /
+        <span>正文</span>
+      </nav>
+      <h1>🚀 Clash 开机自启与服务模式怎么设置（Windows）</h1>
+      <p class="subtle">更新于 2026-12-17 · 客户端教程</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>每次开机都要手动打开 Clash，点几下才能用，很麻烦。Clash 支持开机自启，让客户端随系统启动自动运行；还支持服务模式，让 Clash 在后台运行，不弹窗、不占任务栏。Windows 上这两种方式的设置方法如下。</p>
+<h2>开机自启</h2>
+<p>开机自启让 Clash 在系统启动时自动运行，省去手动打开的步骤。不同客户端的设置方式略有差异，但一般都在设置里：</p>
+<ul>
+<li>Clash Verge：设置 → 通用 → 开机自启，打开开关即可。</li>
+<li>Clash for Windows：设置 → 通用 → 开机启动，打开开关即可。</li>
+<li>ClashX：菜单栏图标 → 偏好设置 → 通用 → 开机启动，打开开关即可。</li>
+</ul>
+<p>开启开机自启后，下次开机 Clash 会自动运行，并加载上次使用的配置。如果配置里有订阅链接，客户端还会自动更新订阅，拉取最新节点。</p>
+<h2>服务模式</h2>
+<p>服务模式让 Clash 在后台运行，不弹窗、不占任务栏，适合不想让 Clash 界面一直开着的用户。Windows 上服务模式一般通过安装系统服务实现：</p>
+<ul>
+<li>Clash Verge：设置 → 服务模式 → 安装服务，按提示安装即可。安装后 Clash 会在后台运行，通过系统托盘图标管理。</li>
+<li>Clash for Windows：CFW 本身不支持服务模式，需换用 Clash Verge 或其他支持服务模式的客户端。</li>
+</ul>
+<p>安装服务模式后，Clash 会在后台运行，即使关闭客户端窗口，Clash 内核仍在工作，系统代理和 TUN 模式保持开启。要完全退出 Clash，需在系统托盘图标上右键退出。</p>
+<h2>服务模式 + TUN 模式</h2>
+<p>服务模式常和 TUN 模式一起用：服务模式让 Clash 在后台运行，TUN 模式让 Clash 接管全局流量。两者结合，开机后 Clash 自动在后台运行，并接管所有应用的流量，无需手动干预。</p>
+<p>配置顺序建议：先开启 TUN 模式，确认能正常工作；再安装服务模式，让 Clash 在后台运行。如果先装服务模式再开 TUN，可能因权限问题导致 TUN 模式开启失败。</p>
+<h2>注意事项</h2>
+<p>使用开机自启和服务模式时，有几点要注意：</p>
+<ul>
+<li>开机自启和服务模式都需要管理员权限，安装或开启时按提示允许即可。</li>
+<li>服务模式安装后，卸载客户端前建议先卸载服务，否则服务可能残留。</li>
+<li>如果开机后 Clash 没自启，检查任务管理器 → 启动，看 Clash 是否被禁用。</li>
+<li>如果服务模式安装失败，检查是否有其他 VPN 或代理软件占用了服务端口，先退出再装。</li>
+</ul>
+<p>开机自启和服务模式能让 Clash 用起来更省心，但也要注意权限和冲突。配置好后重启一次电脑，验证 Clash 是否自启、是否接管流量，确认无误后再正常使用。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../guides/index.html">📂 返回「常见问题」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-tun-mode.html">clash-tun-mode.html</a></li><li><a href="clash-verge-import.html">clash-verge-import.html</a></li><li><a href="windows-import-clash.html">windows-import-clash.html</a></li><li><a href="clash-config-backup.html">clash-config-backup.html</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

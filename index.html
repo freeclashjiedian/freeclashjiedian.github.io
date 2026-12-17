@@ -76,7 +76,7 @@
         <dl class="status-list">
           <div><dt>示例更新日期</dt><dd>2026-12-05</dd></div>
           <div><dt>示例节点</dt><dd>12 条</dd></div>
-          <div><dt>攻略文章</dt><dd>24 篇</dd></div>
+          <div><dt>攻略文章</dt><dd>34 篇</dd></div>
           <div><dt>订阅入口</dt><dd>示例地址</dd></div>
         </dl>
         <p class="note">数字与时间仅作版式示例，不代表实时监测。</p>
@@ -225,6 +225,56 @@
           <a href="articles/index.html">全部文章</a>
         </div>
         <div class="article-list">
+          <a class="article-card" href="articles/clash-tun-mode.html">
+            <div class="meta">🖥️ · 客户端教程 · 2026-12-17</div>
+            <h3>🖥️ Clash TUN 模式怎么开？虚拟网卡驱动安装说明</h3>
+            <p>TUN 模式把系统所有流量都接管到 Clash，适合想给所有应用统一代理的用户。开启需要装虚拟网卡驱动，遇到权限或驱动问题按本文排查。</p>
+          </a>
+          <a class="article-card" href="articles/clash-proxy-group.html">
+            <div class="meta">⚖️ · 客户端教程 · 2026-12-17</div>
+            <h3>⚖️ Clash 策略组怎么选？自动选择、负载均衡与延迟最低</h3>
+            <p>策略组决定节点怎么被选中。自动选择、负载均衡和延迟最低各有适用场景，按需求配置能让连接更稳。</p>
+          </a>
+          <a class="article-card" href="articles/clash-config-backup.html">
+            <div class="meta">💾 · 客户端教程 · 2026-12-17</div>
+            <h3>💾 Clash 配置文件备份与恢复怎么做</h3>
+            <p>换设备、重装系统或升级客户端前，先把配置文件备份好，恢复时直接导入即可，不用重新配置。</p>
+          </a>
+          <a class="article-card" href="articles/clash-multi-vpn-conflict.html">
+            <div class="meta">⚠️ · 常见问题 · 2026-12-17</div>
+            <h3>⚠️ 多个 VPN 软件同时开启，Clash 冲突怎么排查</h3>
+            <p>Clash 和其他 VPN 同时接管全局流量时会冲突，导致连不上或部分应用不走代理。排查顺序和解决思路。</p>
+          </a>
+          <a class="article-card" href="articles/clash-ipv6-issue.html">
+            <div class="meta">🌐 · 常见问题 · 2026-12-17</div>
+            <h3>🌐 Clash 节点 IPv6 延迟高或连不上怎么办</h3>
+            <p>节点走 IPv6 时延迟高或连不上，通常是 IPv6 路由不佳或节点只支持 IPv4。让 Clash 优先用 IPv4 可改善。</p>
+          </a>
+          <a class="article-card" href="articles/clash-kernel-version.html">
+            <div class="meta">⚙️ · 客户端教程 · 2026-12-17</div>
+            <h3>⚙️ Clash 内核版本不兼容怎么办</h3>
+            <p>客户端提示内核版本不兼容或 unsupported protocol，通常是内核太旧。升级内核或换用 Meta/Mihomo 可解决。</p>
+          </a>
+          <a class="article-card" href="articles/clash-log-debug.html">
+            <div class="meta">🔍 · 常见问题 · 2026-12-17</div>
+            <h3>🔍 Clash 日志怎么看、怎么排查报错</h3>
+            <p>日志是定位问题的第一手资料。看懂日志里的几类错误，能把排障时间缩到 10 分钟内。</p>
+          </a>
+          <a class="article-card" href="articles/clash-load-balance.html">
+            <div class="meta">⚖️ · 客户端教程 · 2026-12-17</div>
+            <h3>⚖️ Clash 节点负载均衡与故障转移怎么配置</h3>
+            <p>负载均衡把流量分摊到多条节点，故障转移在节点挂掉时自动切换。两者结合让 Clash 更稳。</p>
+          </a>
+          <a class="article-card" href="articles/clash-auto-start.html">
+            <div class="meta">🚀 · 客户端教程 · 2026-12-17</div>
+            <h3>🚀 Clash 开机自启与服务模式怎么设置（Windows）</h3>
+            <p>开机自启让你不用每次手动启动，服务模式让 Clash 在后台运行不弹窗。Windows 上的设置方法。</p>
+          </a>
+          <a class="article-card" href="articles/clash-unknown-protocol.html">
+            <div class="meta">🧩 · 常见问题 · 2026-12-17</div>
+            <h3>🧩 Clash 配置文件出现未识别协议/字段怎么处理</h3>
+            <p>配置文件里出现未识别的协议或字段，客户端报错或忽略，一般是内核太旧或配置格式不对。</p>
+          </a>
           <a class="article-card" href="articles/clash-nodes-all-timeout.html">
             <div class="meta">📄 · 常见问题 · 2026-12-13</div>
             <h3>⏱️ Clash节点全部超时连不上？五个排查方向</h3>

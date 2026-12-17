@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🌐 Clash 节点 IPv6 延迟高或连不上怎么办 — 免费Clash节点</title>
+  <meta name="description" content="Clash 节点走 IPv6 时延迟高或连不上，通常是 IPv6 路由不佳或节点只支持 IPv4。让 Clash 优先用 IPv4 或禁用 IPv6 可改善。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-ipv6-issue.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="🌐 Clash 节点 IPv6 延迟高或连不上怎么办 — 免费Clash节点">
+  <meta property="og:description" content="Clash 节点走 IPv6 时延迟高或连不上，通常是 IPv6 路由不佳或节点只支持 IPv4。让 Clash 优先用 IPv4 或禁用 IPv6 可改善。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-ipv6-issue.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🌐 Clash 节点 IPv6 延迟高或连不上怎么办 — 免费Clash节点">
+  <meta name="twitter:description" content="Clash 节点走 IPv6 时延迟高或连不上，通常是 IPv6 路由不佳或节点只支持 IPv4。让 Clash 优先用 IPv4 或禁用 IPv6 可改善。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html" aria-current="page">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../guides/index.html">常见问题</a> /
+        <span>正文</span>
+      </nav>
+      <h1>🌐 Clash 节点 IPv6 延迟高或连不上怎么办</h1>
+      <p class="subtle">更新于 2026-12-17 · 常见问题</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>Clash 节点在 IPv6 环境下延迟高、抖动大，甚至直接连不上，而同一节点在 IPv4 下正常。这种情况并不少见，原因通常是 IPv6 路由质量差、节点只支持 IPv4，或客户端 DNS 解析优先返回 IPv6 地址。本文说明怎么判断是不是 IPv6 问题，以及怎么让 Clash 优先走 IPv4。</p>
+<h2>怎么判断是不是 IPv6 问题</h2>
+<p>判断是不是 IPv6 导致的问题，有几个简单方法：</p>
+<ul>
+<li>在命令行 ping 节点域名，看返回的是 IPv4 还是 IPv6 地址。如果返回 IPv6，而 ping IPv4 地址正常，就是 IPv6 问题。</li>
+<li>在 Clash 客户端日志里看连接目标，如果显示 IPv6 地址且超时，而 IPv4 地址能连，就是 IPv6 问题。</li>
+<li>临时禁用系统 IPv6，再测一次。如果禁用后恢复正常，就是 IPv6 问题。</li>
+</ul>
+<p>IPv6 问题的典型特征是：同一节点，IPv4 能连且延迟正常，IPv6 连不上或延迟极高。这是由 IPv6 路由质量差或节点只支持 IPv4 造成的，不是 Clash 本身的问题。</p>
+<h2>为什么 IPv6 会出问题</h2>
+<p>IPv6 出问题，通常有这几个原因：</p>
+<ul>
+<li><strong>节点只支持 IPv4</strong>。很多公开节点只监听 IPv4 地址，客户端拿到 IPv6 地址后去连，自然连不上。</li>
+<li><strong>IPv6 路由质量差</strong>。你的 ISP 或中间运营商的 IPv6 路由绕远、丢包，导致延迟高或超时。</li>
+<li><strong>DNS 解析优先返回 IPv6</strong>。客户端解析域名时，如果优先拿到 AAAA 记录（IPv6），就会先尝试 IPv6，失败后才回退 IPv4，增加了连接时间。</li>
+</ul>
+<p>这些原因里，前两个是节点或运营商的问题，第三个是客户端 DNS 配置问题。解决思路也分两种：让客户端优先用 IPv4，或禁用 IPv6。</p>
+<h2>让 Clash 优先用 IPv4</h2>
+<p>让 Clash 优先用 IPv4，主要通过修改 DNS 配置实现。不同客户端的配置方式略有差异，但思路一致：让 DNS 解析优先返回 A 记录（IPv4），而不是 AAAA 记录（IPv6）。</p>
+<ul>
+<li>在 Clash 配置文件的 dns 部分，设置 ipv6: false，让客户端不主动查询 AAAA 记录。</li>
+<li>或设置 prefer-h3: false，避免客户端优先使用 IPv6。</li>
+<li>部分客户端有「IPv6 优先」开关，关掉它。</li>
+</ul>
+<p>修改后重载配置，再测一次。如果节点 IPv4 正常，此时应该恢复。如果还是不行，说明节点本身只支持 IPv4 或你的网络对 IPv6 有特殊限制，继续往下看。</p>
+<h2>禁用 IPv6</h2>
+<p>如果让 Clash 优先用 IPv4 后还是不行，可以考虑在系统层面禁用 IPv6，彻底避免 IPv6 干扰。</p>
+<ul>
+<li><strong>Windows</strong>：网络连接 → 属性 → 取消勾选「Internet 协议版本 6 (TCP/IPv6)」。</li>
+<li><strong>macOS</strong>：系统设置 → 网络 → 高级 → TCP/IP → 配置 IPv6 选「仅本地链接」或「关闭」。</li>
+<li><strong>Linux</strong>：在 /etc/sysctl.conf 里加 net.ipv6.conf.all.disable_ipv6 = 1，然后 sysctl -p。</li>
+</ul>
+<p>禁用 IPv6 后，系统所有连接都走 IPv4，Clash 也一样。这是最彻底的办法，但缺点是你失去了 IPv6 的潜在优势（如某些纯 IPv6 网站）。如果只是想临时排查，可以先禁用 IPv6 验证，确认是 IPv6 问题后再决定要不要长期禁用。</p>
+<h2>其他注意事项</h2>
+<p>IPv6 问题排查时，还有几点要注意：</p>
+<ul>
+<li>有些客户端会缓存 DNS 解析结果，修改 DNS 配置后建议重启客户端或清缓存。</li>
+<li>如果你的网络是纯 IPv6 环境（没有 IPv4），禁用 IPv6 会导致完全断网，这种情况下不要禁用，而是让客户端优先用 IPv4。</li>
+<li>部分节点同时支持 IPv4 和 IPv6，但 IPv6 线路质量差，这种情况下让客户端优先用 IPv4 即可，不必禁用 IPv6。</li>
+</ul>
+<p>IPv6 问题排查的核心是「先确认是不是 IPv6 的问题，再决定是优先 IPv4 还是禁用 IPv6」。大多数情况下，让 Clash 优先用 IPv4 就能解决，不必在系统层面禁用 IPv6。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../guides/index.html">📂 返回「常见问题」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-nodes-all-timeout.html">clash-nodes-all-timeout.html</a></li><li><a href="clash-high-latency.html">clash-high-latency.html</a></li><li><a href="clash-nodes-all-timeout.html">clash-nodes-all-timeout.html</a></li><li><a href="clash-subscribe-import-fail.html">clash-subscribe-import-fail.html</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>
