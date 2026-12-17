@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>📱 Clash Verge 允许局域网连接，手机共享网络怎么开 — 免费Clash节点</title>
+  <meta name="description" content="Clash Verge 默认只服务本机。想让手机、平板共用电脑上的 Clash，需要打开「允许局域网连接」并放行防火墙端口。本文说明设置步骤与常见失败点。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-verge-lan-share.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="📱 Clash Verge 允许局域网连接，手机共享网络怎么开 — 免费Clash节点">
+  <meta property="og:description" content="Clash Verge 默认只服务本机。想让手机、平板共用电脑上的 Clash，需要打开「允许局域网连接」并放行防火墙端口。本文说明设置步骤与常见失败点。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-verge-lan-share.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="📱 Clash Verge 允许局域网连接，手机共享网络怎么开 — 免费Clash节点">
+  <meta name="twitter:description" content="Clash Verge 默认只服务本机。想让手机、平板共用电脑上的 Clash，需要打开「允许局域网连接」并放行防火墙端口。本文说明设置步骤与常见失败点。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html" aria-current="page">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../clients/index.html">客户端教程</a> /
+        <span>正文</span>
+      </nav>
+      <h1>📱 Clash Verge 允许局域网连接，手机共享网络怎么开</h1>
+      <p class="subtle">更新于 2026-12-17 · 客户端教程</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>Clash Verge 默认只监听本机回环地址，也就是说只有电脑自己能用这个代理。局域网里的手机、平板想共用电脑上的 Clash，就需要打开「允许局域网连接」（Allow LAN），让同一 Wi-Fi 下的设备把电脑当作代理服务器。</p>
+      <p>这个功能适合家里只有一台电脑装了 Clash、又想让手机临时走同一份配置的场景。设置分三步：开启 Allow LAN、确认端口、手机端填写代理地址。</p>
+      <h2>第一步：打开允许局域网连接</h2>
+      <p>在 Clash Verge 的设置或主页里找到「局域网连接」或「Allow LAN」开关，打开它。部分版本里还需要把监听地址（Bind Address）从 127.0.0.1 改成 0.0.0.0，表示监听所有网卡，否则其他设备仍然连不上。</p>
+      <ul>
+        <li>新版 Verge Rev 一般在「设置 → 局域网连接」直接有开关。</li>
+        <li>旧版可能在「设置 → 端口设置」附近，与混合端口（Mixed Port）放在一起。</li>
+        <li>改完不需要重启客户端，保存即生效。</li>
+      </ul>
+      <h2>第二步：确认混合端口与防火墙</h2>
+      <p>记下客户端显示的混合端口，常见默认值是 7890。这个端口就是手机要填的代理端口。如果改过端口，以实际显示为准。</p>
+      <p>接着检查电脑防火墙。Windows 防火墙默认会拦截外部设备对本机端口的访问，第一次开启 Allow LAN 时一般会弹窗询问，选择「允许」即可。如果当时点了拒绝，就要到防火墙的「入站规则」里手动放行 Clash 相关程序或该端口。</p>
+      <ul>
+        <li>Windows：控制面板 → Windows Defender 防火墙 → 允许应用通过防火墙，勾选 Clash Verge 的专用与公用网络。</li>
+        <li>macOS：系统设置 → 网络 → 防火墙，如开启了防火墙，需要放行 Clash 进程。</li>
+      </ul>
+      <h2>第三步：手机设置代理</h2>
+      <p>先在电脑上查出局域网 IP。Windows 用 ipconfig 看「IPv4 地址」，macOS 在网络设置里查看，一般是 192.168.x.x 这样的内网地址。</p>
+      <p>然后在手机的 Wi-Fi 设置里，找到当前连接的网络，把代理改成「手动」，服务器填电脑的内网 IP，端口填 7890，保存后用浏览器访问任意网页测试。</p>
+      <ul>
+        <li>iPhone：设置 → Wi-Fi → 点当前网络 → 配置代理 → 手动。</li>
+        <li>Android：长按当前 Wi-Fi → 修改网络 → 高级选项 → 代理手动。</li>
+      </ul>
+      <h2>常见失败点</h2>
+      <ul>
+        <li><strong>手机填了 127.0.0.1</strong>。这个地址指手机自己，必须填电脑的内网 IP。</li>
+        <li><strong>两台设备不在同一网段</strong>。手机连的是访客网络或 5G 热点时会与电脑隔离，换到同一 Wi-Fi 再试。</li>
+        <li><strong>路由器开了 AP 隔离</strong>。部分路由器默认禁止无线设备互访，需要在路由器设置里关闭。</li>
+        <li><strong>防火墙没放行</strong>。表现是从手机 ping 不通电脑 IP，或代理连接一直转圈。</li>
+        <li><strong>电脑休眠</strong>。电脑睡眠后 Clash 自然无法响应，测试时保持唤醒。</li>
+      </ul>
+      <h2>安全提示</h2>
+      <p>Allow LAN 打开后，同一网络内的任何设备都可以使用你的代理端口。在家庭网络里问题不大，但在公司、宿舍等公共网络里建议用完就关，或者给端口设置访问认证。本文仅说明功能用法，请遵守当地法律法规，合理合法地使用网络服务。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../clients/index.html">📂 返回「客户端教程」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-proxy-modes.html">🧭 Clash 规则模式、全局模式和直连模式有什么区别？怎么选</a></li>
+          <li><a href="clash-tun-mode.html">🖥️ Clash TUN 模式怎么开？虚拟网卡驱动安装说明</a></li>
+          <li><a href="windows-import-clash.html">🪟 Windows如何导入Clash订阅？通用步骤说明</a></li>
+          <li><a href="android-clash-import.html">📱 Android Clash 导入订阅步骤（通用说明）</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

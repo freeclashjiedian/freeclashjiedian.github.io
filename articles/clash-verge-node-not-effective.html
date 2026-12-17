@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>⚠️ Clash Verge 订阅更新了，节点却不生效或不显示 — 免费Clash节点</title>
+  <meta name="description" content="订阅明明更新成功，代理面板还是旧节点或干脆不显示，常见原因是没切换启用配置、策略组选中项失效或内核没重载。本文给出确认更新与恢复生效的完整步骤。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-verge-node-not-effective.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="⚠️ Clash Verge 订阅更新了，节点却不生效或不显示 — 免费Clash节点">
+  <meta property="og:description" content="订阅明明更新成功，代理面板还是旧节点或干脆不显示，常见原因是没切换启用配置、策略组选中项失效或内核没重载。本文给出确认更新与恢复生效的完整步骤。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-verge-node-not-effective.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="⚠️ Clash Verge 订阅更新了，节点却不生效或不显示 — 免费Clash节点">
+  <meta name="twitter:description" content="订阅明明更新成功，代理面板还是旧节点或干脆不显示，常见原因是没切换启用配置、策略组选中项失效或内核没重载。本文给出确认更新与恢复生效的完整步骤。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html" aria-current="page">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../guides/index.html">常见问题</a> /
+        <span>正文</span>
+      </nav>
+      <h1>⚠️ Clash Verge 订阅更新了，节点却不生效或不显示</h1>
+      <p class="subtle">更新于 2026-12-17 · 常见问题</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>这是很典型的一类问题：订阅卡片显示更新成功、时间也是刚刚，可代理面板里的节点列表纹丝不动，或者明明选了新节点，访问的还是旧线路。原因集中在「配置没被启用」和「内核没重载」两块，逐项过一遍就能恢复。</p>
+      <h2>第一步：确认更新真的成功了</h2>
+      <ul>
+        <li>看订阅卡片的「更新时间」是否变成当前时间，节点数量有没有变化。</li>
+        <li>更新的转圈动画结束后有没有红色报错提示。部分版本更新失败不弹窗，只在卡片上留一个小图标。</li>
+        <li>点开订阅详情，看抓取到的配置内容（预览）里是否真的包含新节点。</li>
+      </ul>
+      <p>如果更新实际失败了，先按订阅更新失败的文章排查，再回来继续。</p>
+      <h2>第二步：确认启用的就是这份配置</h2>
+      <p>Verge 允许同时存在多个订阅与本地配置，代理面板只显示「当前启用」的那份。检查方式：</p>
+      <ul>
+        <li>订阅页里当前启用的卡片有高亮或标记，点一下新订阅让它变为启用状态。</li>
+        <li>启用后代理面板会刷新，节点列表随之变化。</li>
+        <li>用了「全局扩展配置」合并多个来源的，确认合并规则没有把新节点过滤掉。</li>
+      </ul>
+      <h2>第三步：重载配置与重启内核</h2>
+      <ul>
+        <li>设置或订阅页里找「重载配置」（Reload）按钮，点一下让内核重新读取文件。</li>
+        <li>重载无效就「重启内核」，再无效就完全重启客户端（含托盘退出）。</li>
+        <li>更新成功但面板空白，多半是这次重载环节没触发，手动重载即可。</li>
+      </ul>
+      <h2>第四步：策略组选中项失效</h2>
+      <p>节点列表变了，但流量没走新节点，看代理面板顶部的策略组：</p>
+      <ul>
+        <li>如果之前选中的节点已被订阅移除，策略组会显示失效或回落到第一个可用节点，需要重新手动选择。</li>
+        <li>「自动选择」组有测速缓存，更新后立即用可能还是旧结果，重新测一次延迟再看。</li>
+        <li>确认出站模式没有被切到「直连」，直连模式下选什么节点都不走代理。</li>
+      </ul>
+      <h2>第五步：连接面板最终验证</h2>
+      <p>打开「连接」面板，刷新一个网页，看新请求命中的规则和实际走的节点是否是预期的那条。连接面板显示的是内核的真实行为，比代理面板的选中状态更可信。</p>
+      <ul>
+        <li>请求走了 DIRECT：检查规则与出站模式。</li>
+        <li>请求走了旧节点：策略组选择未生效，重新选择并重载。</li>
+        <li>请求超时：节点本身不可用，换节点或按超时排查文章处理。</li>
+      </ul>
+      <h2>预防习惯</h2>
+      <p>订阅自动更新后如果客户端处于长时间挂机状态，偶尔会出现内核重载不及时的情况，重启一次客户端即可。重要变更（换订阅、改规则）之后，在连接面板确认一次实际走向，是成本最低的验证习惯。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../guides/index.html">📂 返回「常见问题」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-subscribe-update-fail.html">🔄 Clash订阅更新失败常见原因与处理步骤</a></li>
+          <li><a href="node-list-empty.html">📭 Clash 节点列表空白怎么办？</a></li>
+          <li><a href="clash-proxy-group.html">⚖️ Clash 策略组怎么选？自动选择、负载均衡与延迟最低</a></li>
+          <li><a href="how-to-switch-nodes.html">🔀 如何切换 Clash 节点？策略组与手动选择说明</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

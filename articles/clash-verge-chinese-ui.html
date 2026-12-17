@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🈳 Clash Verge 中文界面与汉化设置 — 免费Clash节点</title>
+  <meta name="description" content="Clash Verge 安装后界面是英文，切中文一般只需在设置里改语言并重启。装到旧版或语言包缺失时按本文方法恢复中文显示。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-verge-chinese-ui.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="🈳 Clash Verge 中文界面与汉化设置 — 免费Clash节点">
+  <meta property="og:description" content="Clash Verge 安装后界面是英文，切中文一般只需在设置里改语言并重启。装到旧版或语言包缺失时按本文方法恢复中文显示。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-verge-chinese-ui.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🈳 Clash Verge 中文界面与汉化设置 — 免费Clash节点">
+  <meta name="twitter:description" content="Clash Verge 安装后界面是英文，切中文一般只需在设置里改语言并重启。装到旧版或语言包缺失时按本文方法恢复中文显示。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html" aria-current="page">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../clients/index.html">客户端教程</a> /
+        <span>正文</span>
+      </nav>
+      <h1>🈳 Clash Verge 中文界面与汉化设置</h1>
+      <p class="subtle">更新于 2026-12-17 · 客户端教程</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>Clash Verge 新版默认跟随系统语言，但有时装完还是英文界面——系统语言识别失败、装了旧版、或者切换后没重启。先把标准切换路径走一遍，再处理异常情况。</p>
+      <h2>标准切换步骤</h2>
+      <ul>
+        <li>打开客户端左侧的「设置」（Settings），找到「语言」（Language）选项。</li>
+        <li>下拉选择「中文（简体）」或「zh-CN」，保存后客户端会自动重启或提示重启。</li>
+        <li>重启后界面即为中文。少数版本需要完全退出（含托盘进程）再打开。</li>
+      </ul>
+      <p>Verge Rev 系列把语言放在「设置 → 外观」或「设置 → 通用」里，版本间位置略有差异，但都叫 Language，认准这个词就行。</p>
+      <h2>切换后仍是英文的处理</h2>
+      <ul>
+        <li><strong>确认改的是界面语言不是订阅语言</strong>。有的版本有「订阅信息显示语言」一项，改它不影响界面。</li>
+        <li><strong>完全退出再启动</strong>。托盘里右键退出，确认后台没有残留进程，再重新打开。</li>
+        <li><strong>检查客户端版本</strong>。早期 Verge 版本没有中文语言包，升级到新版后 Language 里才会出现中文选项。</li>
+        <li><strong>重置配置</strong>。设置里的「恢复默认设置」可以清掉错误的语言状态，重置后重新选择语言。</li>
+      </ul>
+      <h2>关于第三方汉化包</h2>
+      <p>网上流传的「汉化补丁」多为替换程序文件，存在两个问题：一是来源不可控，替换后的程序可能被改动；二是客户端升级后补丁失效，还可能导致启动异常。新版客户端自带中文，没有使用补丁的必要。如果某个版本确实没有中文，换用有中文的版本比打补丁稳妥。</p>
+      <h2>常见界面词条对照</h2>
+      <p>临时用英文界面时，认准这几个词也能完成基本操作：</p>
+      <ul>
+        <li><strong>Profiles</strong>：订阅/配置管理，添加订阅 URL 在这里。</li>
+        <li><strong>Proxies</strong>：代理面板，选节点在这里。</li>
+        <li><strong>Connections</strong>：连接面板，看每个请求走了什么规则。</li>
+        <li><strong>Settings</strong>：设置，系统代理（System Proxy）与 TUN 模式开关都在这里。</li>
+        <li><strong>Logs</strong>：日志，排错时看报错。</li>
+      </ul>
+      <h2>界面乱码的情况</h2>
+      <p>中文显示成方块或问号，一般是系统字体缺失或区域设置问题：Windows 检查语言包里「中文（简体）」字体是否完整；确认系统区域设置没有改成异常代码页。字体问题不影响功能，修好显示即可。</p>
+      <p>本站教程截图与描述以中文界面为参照，个别词条如与你的版本不一致，按上面的对照表对应即可。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../clients/index.html">📂 返回「客户端教程」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-verge-import.html">🧭 Clash Verge 导入订阅教程（通用）</a></li>
+          <li><a href="clash-verge-wont-start.html">🚀 Clash Verge 打不开或启动闪退怎么办</a></li>
+          <li><a href="clash-verge-lan-share.html">📱 Clash Verge 允许局域网连接，手机共享网络怎么开</a></li>
+          <li><a href="mihomo-party-mac-import.html">🍎 Mihomo Party Mac 导入订阅教程（Clash 替代方案）</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

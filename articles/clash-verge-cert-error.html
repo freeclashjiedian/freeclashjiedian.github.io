@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🔒 Clash Verge 证书不可信或 SSL 错误怎么处理 — 免费Clash节点</title>
+  <meta name="description" content="Clash Verge 更新订阅或访问网页时提示证书不可信、SSL 错误，常见原因是系统时间偏差、订阅源证书问题或内核证书库不匹配。按本文顺序排查。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-verge-cert-error.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="🔒 Clash Verge 证书不可信或 SSL 错误怎么处理 — 免费Clash节点">
+  <meta property="og:description" content="Clash Verge 更新订阅或访问网页时提示证书不可信、SSL 错误，常见原因是系统时间偏差、订阅源证书问题或内核证书库不匹配。按本文顺序排查。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-verge-cert-error.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🔒 Clash Verge 证书不可信或 SSL 错误怎么处理 — 免费Clash节点">
+  <meta name="twitter:description" content="Clash Verge 更新订阅或访问网页时提示证书不可信、SSL 错误，常见原因是系统时间偏差、订阅源证书问题或内核证书库不匹配。按本文顺序排查。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html" aria-current="page">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../guides/index.html">常见问题</a> /
+        <span>正文</span>
+      </nav>
+      <h1>🔒 Clash Verge 证书不可信或 SSL 错误怎么处理</h1>
+      <p class="subtle">更新于 2026-12-17 · 常见问题</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>证书类报错有两种出现位置：一种是更新订阅时客户端直接提示证书验证失败；另一种是开启代理后，浏览器打开网页报「您的连接不是私密连接」。两种情况的处理方式不同，先分清再动手。</p>
+      <h2>更新订阅时的证书报错</h2>
+      <p>订阅更新走的是 HTTPS 请求，客户端会校验订阅源的证书。报 certificate verify failed 或 x509 相关错误时，按顺序检查：</p>
+      <ul>
+        <li><strong>系统时间是否准确</strong>。时间偏差超过一定范围，证书有效期校验必然失败。笔记本换电池、虚拟机休眠后最容易出现，先开启系统自动校时再重试。</li>
+        <li><strong>订阅源证书本身有问题</strong>。用浏览器打开订阅链接，如果浏览器同样提示证书风险，说明是源的问题，等源修复或换一个来源。</li>
+        <li><strong>被网络劫持</strong>。部分网络环境会拦截 HTTPS 请求并替换证书，客户端校验不通过就会报错，换个网络（比如开手机热点）测试可以确认。</li>
+        <li><strong>客户端太旧</strong>。旧版内置的证书库缺少新根证书，升级客户端可解决。</li>
+      </ul>
+      <p>不要为了绕过报错去关闭证书校验选项，这会让订阅请求失去保护，被篡改也不易察觉。</p>
+      <h2>浏览器里的证书警告</h2>
+      <p>开启 Clash 代理后，所有浏览器请求都经节点转发。如果只有个别网站报证书错误，而其他网站正常：</p>
+      <ul>
+        <li><strong>切一个节点再试</strong>。个别节点出口异常或被目标站拒绝时，会以证书错误的形式表现出来。</li>
+        <li><strong>确认不是全局劫持</strong>。若所有网站都报错，先关闭系统代理确认浏览器本身正常，再检查 Clash 的 DNS 配置。</li>
+        <li><strong>清浏览器缓存</strong>。缓存的旧证书状态有时会持续报错，强刷页面或清缓存后再看。</li>
+      </ul>
+      <h2>时间偏差这个高频原因</h2>
+      <p>单独强调系统时间，是因为它最隐蔽：Windows 下时间不对时浏览器可能仍能打开部分网页（缓存原因），但客户端的严格校验会失败。检查方法很简单——看任务栏时间与实际差多少，偏差超过几分钟就先校时。macOS 在系统设置里打开自动日期与时间。</p>
+      <h2>换客户端交叉验证</h2>
+      <p>如果按上面排查仍未解决，用另一个客户端（如 Mihomo Party）导入同一订阅试试。同样报错说明问题在订阅源或本机环境；不报错则是原客户端的问题，重装或升级它即可。判断依据可以参考本站的日志排查文章。</p>
+      <h2>安全提醒</h2>
+      <p>证书错误意味着「你以为连的是 A，实际可能连的是 B」。遇到报错时不要点浏览器里的「继续访问」，先把原因查清楚。本站不提供绕过证书校验的指导，请遵守当地法律法规使用网络服务。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../guides/index.html">📂 返回「常见问题」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-subscription-url-format.html">🔗 Clash 订阅链接是什么格式？怎么判断链接有效</a></li>
+          <li><a href="clash-subscribe-update-fail.html">🔄 Clash订阅更新失败常见原因与处理步骤</a></li>
+          <li><a href="clash-log-debug.html">🔍 Clash 日志怎么看、怎么排查报错</a></li>
+          <li><a href="yaml-config-error.html">🧩 Clash YAML 配置报错怎么处理？</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

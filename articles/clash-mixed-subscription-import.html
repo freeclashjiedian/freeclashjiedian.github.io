@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>📦 Clash 混合订阅是什么、怎么导入 — 免费Clash节点</title>
+  <meta name="description" content="混合订阅指一个链接同时提供节点与规则，或返回多协议内容。本文说明什么是混合订阅、与普通订阅的区别、各客户端导入时的注意事项与常见报错。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-mixed-subscription-import.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="📦 Clash 混合订阅是什么、怎么导入 — 免费Clash节点">
+  <meta property="og:description" content="混合订阅指一个链接同时提供节点与规则，或返回多协议内容。本文说明什么是混合订阅、与普通订阅的区别、各客户端导入时的注意事项与常见报错。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-mixed-subscription-import.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="📦 Clash 混合订阅是什么、怎么导入 — 免费Clash节点">
+  <meta name="twitter:description" content="混合订阅指一个链接同时提供节点与规则，或返回多协议内容。本文说明什么是混合订阅、与普通订阅的区别、各客户端导入时的注意事项与常见报错。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html" aria-current="page">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../clients/index.html">客户端教程</a> /
+        <span>正文</span>
+      </nav>
+      <h1>📦 Clash 混合订阅是什么、怎么导入</h1>
+      <p class="subtle">更新于 2026-12-17 · 客户端教程</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>「混合订阅」在社区里通常指两种东西：一是同一个链接同时返回节点和分流规则（而不只是节点列表）；二是一个链接按客户端类型返回不同格式的内容，比如带 flag 参数时给 Clash 的 YAML、给 V2ray 的 base64。两者都能在 Clash 系客户端里用，但导入时的注意点不一样。</p>
+      <h2>普通订阅与混合订阅的区别</h2>
+      <ul>
+        <li><strong>普通节点订阅</strong>：只提供节点，导入后由客户端的默认配置组织策略组与规则。</li>
+        <li><strong>带规则的混合订阅</strong>：服务端把 proxies、proxy-groups、rules 一起下发，导入即用，规则由订阅方维护。</li>
+        <li><strong>多格式订阅</strong>：链接带参数区分格式，选错参数会拉到不兼容的内容。</li>
+      </ul>
+      <p>判断手里是哪种，最直接的办法：把链接粘到浏览器打开，看返回内容开头。YAML 格式（大量缩进的键值对）是 Clash 配置；一长串无换行的乱码样式多半是 base64 节点列表，需要转换后才能直接给 Clash 用。</p>
+      <h2>在 Clash Verge 里导入</h2>
+      <ul>
+        <li>订阅页新建，粘贴链接，保存后点更新。</li>
+        <li>带规则的混合订阅导入后，策略组以订阅里的定义为准，本地看到的分组可能与教程截图不同，这是正常的。</li>
+        <li>想保留自己习惯的规则，用「全局扩展配置 / Merge」覆盖订阅规则，注意订阅更新不会覆盖 Merge 内容。</li>
+        <li>更新后节点没变化时，参考本站「节点不生效」一文的重载步骤。</li>
+      </ul>
+      <h2>base64 节点列表怎么处理</h2>
+      <p>如果拿到的是 base64 格式的节点列表（常见于 v2ray 系分享），Clash 系客户端一般不能直接作为订阅导入，需要一个转换步骤：使用订阅转换工具把 base64 列表转成 Clash 格式的订阅链接，再按普通订阅导入。转换时注意选择正确的目标格式（Clash 或 Mihomo），协议不支持的项目会被丢弃。</p>
+      <p>只用到少数节点时，也可以手动把节点信息整理成本地 YAML 配置文件，通过「导入本地文件」使用。自己写配置时参考本站的规则写作文章。</p>
+      <h2>常见报错与处理</h2>
+      <ul>
+        <li><strong>YAML 解析失败</strong>：拉到的是 base64 或网页错误页而非 YAML，检查链接参数是否正确、订阅源是否仍有效。</li>
+        <li><strong>不支持的协议</strong>：订阅里有客户端内核不认识的新协议，升级客户端或换 Mihomo 内核。</li>
+        <li><strong>规则字段不识别</strong>：订阅用了新版本才支持的规则类型，旧内核会忽略或报错，同样指向升级内核。</li>
+        <li><strong>导入成功但节点为空</strong>：全部节点协议被过滤导致，见上面的协议问题。</li>
+      </ul>
+      <h2>使用建议</h2>
+      <p>混合订阅省心，规则由对方更新；代价是分流逻辑不受自己控制，出现「该直连的走了代理」时排查成本更高。建议：日常用带规则的混合订阅，遇到分流问题时用自己的 Merge 覆盖个别规则；重要场景（工作网络）用自己的本地配置，行为完全可控。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../clients/index.html">📂 返回「客户端教程」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-subscription-url-format.html">🔗 Clash 订阅链接是什么格式？怎么判断链接有效</a></li>
+          <li><a href="clash-rules-guide.html">🧩 Clash 规则怎么写？直连、代理、拒绝常见示例</a></li>
+          <li><a href="clash-verge-import.html">🧭 Clash Verge 导入订阅教程（通用）</a></li>
+          <li><a href="clash-unknown-protocol.html">🧩 Clash 配置文件出现未识别协议/字段怎么处理</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

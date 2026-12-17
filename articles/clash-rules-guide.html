@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🧩 Clash 规则怎么写？直连、代理、拒绝常见示例 — 免费Clash节点</title>
+  <meta name="description" content="Clash 配置里的 rules 决定流量走直连、走代理还是被拒绝。本文用常见示例说明规则类型、匹配顺序与 MATCH 兜底写法，改配置前先看懂这三类。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://freeclashjiedian.github.io/articles/clash-rules-guide.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <meta property="og:title" content="🧩 Clash 规则怎么写？直连、代理、拒绝常见示例 — 免费Clash节点">
+  <meta property="og:description" content="Clash 配置里的 rules 决定流量走直连、走代理还是被拒绝。本文用常见示例说明规则类型、匹配顺序与 MATCH 兜底写法，改配置前先看懂这三类。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freeclashjiedian.github.io/articles/clash-rules-guide.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="免费Clash节点">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="🧩 Clash 规则怎么写？直连、代理、拒绝常见示例 — 免费Clash节点">
+  <meta name="twitter:description" content="Clash 配置里的 rules 决定流量走直连、走代理还是被拒绝。本文用常见示例说明规则类型、匹配顺序与 MATCH 兜底写法，改配置前先看懂这三类。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1e433e"/>
+          <circle cx="8.5" cy="17" r="2.3" fill="#f3f2ee"/>
+          <circle cx="16" cy="9.5" r="2.3" fill="#f3f2ee"/>
+          <circle cx="24" cy="18.5" r="2.3" fill="#f3f2ee"/>
+          <path d="M8.5 17L16 9.5l8 9" fill="none" stroke="#f3f2ee" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">免费Clash节点</span>
+          <span class="brand-en">freeclashjiedian</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav class="site-nav" id="site-nav" aria-label="网站栏目">
+        <ul>
+          <li><a href="../index.html">🏠 首页</a></li>
+          <li><a href="../nodes.html">📡 免费节点</a></li>
+          <li><a href="../regions/index.html">🌏 地区节点</a></li>
+          <li><a href="../clients/index.html" aria-current="page">💻 客户端教程</a></li>
+          <li><a href="../guides/index.html">❓ 常见问题</a></li>
+          <li><a href="../about.html">📄 关于与声明</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="article-layout">
+    <div class="page-title">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a> /
+        <a href="../clients/index.html">客户端教程</a> /
+        <span>正文</span>
+      </nav>
+      <h1>🧩 Clash 规则怎么写？直连、代理、拒绝常见示例</h1>
+      <p class="subtle">更新于 2026-12-17 · 客户端教程</p>
+    </div>
+    <div class="section prose pt-tight">
+      <p>很多人换了好几个节点还是打不开网页，最后发现问题根本不在节点，而在规则：某条规则把目标流量分错了出口。Clash 的规则（rules）就是一份分流清单，决定每个请求走直连、走代理，还是直接拒绝。看懂规则的写法和匹配顺序，才能自己改配置。</p>
+      <h2>规则的基本结构</h2>
+      <p>每条规则由三部分组成：类型、匹配值、出口。以域名规则为例：</p>
+      <ul>
+        <li><strong>DOMAIN,example.com,PROXY</strong>：example.com 这个域名走代理。</li>
+        <li><strong>DOMAIN-SUFFIX,baidu.com,DIRECT</strong>：所有以 baidu.com 结尾的域名走直连。</li>
+        <li><strong>DOMAIN-KEYWORD,google,PROXY</strong>：域名里含 google 关键词就走代理。</li>
+      </ul>
+      <p>第三段的出口只有三种：<strong>PROXY（代理）</strong>是走节点，实际使用中写的是策略组名，比如节点选择、自动选择；<strong>DIRECT（直连）</strong>是不经代理直接连接；<strong>REJECT（拒绝）</strong>是直接断掉，常用来拦广告域名。</p>
+      <h2>IP 与端口类规则</h2>
+      <ul>
+        <li><strong>GEOIP,CN,DIRECT</strong>：目标是国内 IP 时直连，这是国内直连规则的核心写法。</li>
+        <li><strong>IP-CIDR,192.168.0.0/16,DIRECT</strong>：内网地址段直连，局域网设备互访不受代理影响。</li>
+        <li><strong>DST-PORT,443,PROXY</strong>：按目标端口匹配，用得较少，特殊场景才需要。</li>
+      </ul>
+      <p>IP 类规则只在域名解析后才会参与匹配，配合 DNS 配置使用。如果发现某个国内网站走了代理，多半就是 IP 规则没匹配上或被前面的规则抢先了。</p>
+      <h2>匹配顺序：从上到下，先命中先生效</h2>
+      <p>规则按书写顺序逐条匹配，命中一条就不再往下看。这是改规则时最容易踩的坑：你在文件底部加了一条直连规则，但上面已经有一条更宽泛的规则把流量送到代理了，新加的规则永远不会生效。</p>
+      <p>排查方法：客户端的「连接」面板里能看到每个请求命中了哪条规则。如果某个网站走错出口，先查它命中的规则编号，再决定是在那条规则前面加例外，还是修改那条规则本身。</p>
+      <h2>MATCH 兜底规则</h2>
+      <p>规则列表的最后一条一般是 <strong>MATCH,PROXY</strong> 或 <strong>MATCH,DIRECT</strong>，意思是前面所有规则都没匹配上的流量走哪。习惯上：</p>
+      <ul>
+        <li>国内用户：GEOIP,CN,DIRECT 放在 MATCH 前面，最后 MATCH,PROXY——国内直连，国外代理。</li>
+        <li>只代理特定网站：把需要的域名写成 DOMAIN-SUFFIX 走代理，最后 MATCH,DIRECT 兜底直连。</li>
+      </ul>
+      <p>兜底写反是新手最常见的错误之一：MATCH,PROXY 放最前等于全部代理，MATCH,DIRECT 放最前等于代理完全不生效。</p>
+      <h2>改规则的操作建议</h2>
+      <ul>
+        <li>优先在客户端的「全局扩展配置」或「Merge」功能里追加规则，不直接改订阅文件——订阅一更新，直接改动就会被覆盖。</li>
+        <li>每次只加一条，加完在连接面板确认命中，再继续下一条。</li>
+        <li>YAML 对缩进敏感，规则列表每行前的减号和空格不能乱动，否则解析报错。</li>
+        <li>改完先点「重载配置」，报错就把刚才那一步撤销。</li>
+      </ul>
+      <p>规则能解决「打不开」和「走了不该走的出口」两类问题。如果是节点本身连不上，规则写得再对也没用，先按延迟和超时类文章排查节点状态。</p>
+      <div class="related">
+        <h2>相关栏目与文章</h2>
+        <ul>
+          <li><a href="../clients/index.html">📂 返回「客户端教程」栏目</a></li>
+          <li><a href="../nodes.html">📡 免费节点列表示例</a></li>
+          <li><a href="clash-proxy-modes.html">🧭 Clash 规则模式、全局模式和直连模式有什么区别？怎么选</a></li>
+          <li><a href="clash-proxy-group.html">⚖️ Clash 策略组怎么选？自动选择、负载均衡与延迟最低</a></li>
+          <li><a href="yaml-config-error.html">🧩 Clash YAML 配置报错怎么处理？</a></li>
+          <li><a href="how-to-switch-nodes.html">🔀 如何切换 Clash 节点？策略组与手动选择说明</a></li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:1.4rem;"><strong>免责声明：</strong>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</div>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h2>免责声明</h2>
+          <p>本站节点来自公开分享整理，稳定性和可用性不作保证。请用户自行遵守当地法律法规，合理、合法地使用网络服务。本站不提供绕过法律限制的指导，也不对使用结果承担责任。</p>
+        </section>
+        <section>
+          <h2>栏目</h2>
+          <ul>
+            <li><a href="../index.html">🏠 首页</a></li>
+            <li><a href="../nodes.html">📡 免费节点</a></li>
+            <li><a href="../regions/index.html">🌏 地区节点</a></li>
+            <li><a href="../clients/index.html">💻 客户端教程</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>攻略</h2>
+          <ul>
+            <li><a href="../guides/index.html">❓ 常见问题</a></li>
+            <li><a href="../guide.html">📘 入门教程</a></li>
+            <li><a href="../about.html">📄 关于与声明</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>说明</h2>
+          <p>本站订阅入口与节点表格中的地址、延迟均为示例数据，仅用于展示整理方式与页面版式。</p>
+        </section>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> 免费Clash节点 · 静态模板</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>
